@@ -35,6 +35,26 @@ class Frontend {
 		// Sticky standalone mode (fijar cabecera).
 		if ( ! empty( $settings['venezia_make_sticky'] ) && 'yes' === $settings['venezia_make_sticky'] ) {
 			$element->add_render_attribute( '_wrapper', 'class', 'venezia-is-sticky' );
+			$element->add_render_attribute( '_wrapper', 'data-venezia-make-sticky', 'yes' );
+		}
+
+		// Hide on scroll down (T3.1).
+		if ( ! empty( $settings['venezia_hide_on_scroll'] ) && 'yes' === $settings['venezia_hide_on_scroll'] ) {
+			$element->add_render_attribute( '_wrapper', 'data-venezia-hide-scroll', 'yes' );
+		}
+
+		// Sticky start offset (T3.3).
+		$start_offset = 0;
+		if ( isset( $settings['venezia_sticky_start_offset']['size'] ) && '' !== $settings['venezia_sticky_start_offset']['size'] ) {
+			$start_offset = (int) $settings['venezia_sticky_start_offset']['size'];
+		}
+		$element->add_render_attribute( '_wrapper', 'data-venezia-start-offset', (string) $start_offset );
+
+		// Disable on devices (T3.2).
+		if ( ! empty( $settings['venezia_disable_on'] ) && is_array( $settings['venezia_disable_on'] ) ) {
+			foreach ( $settings['venezia_disable_on'] as $device ) {
+				$element->add_render_attribute( '_wrapper', 'class', 'venezia-off-' . sanitize_html_class( $device ) );
+			}
 		}
 
 		// Scroll offset threshold.

@@ -88,6 +88,72 @@ class Elementor_Controls {
 			]
 		);
 
+		// Ocultar al bajar / Mostrar al subir (Hide on Scroll Down).
+		$element->add_control(
+			'venezia_hide_on_scroll',
+			[
+				'label'        => esc_html__( 'Ocultar al Bajar / Mostrar al Subir', 'venezia-sticky-header' ),
+				'type'         => Controls_Manager::SWITCHER,
+				'label_on'     => esc_html__( 'Sí', 'venezia-sticky-header' ),
+				'label_off'    => esc_html__( 'No', 'venezia-sticky-header' ),
+				'return_value' => 'yes',
+				'default'      => '',
+				'description'  => esc_html__( 'Oculta la cabecera automáticamente al deslizar hacia abajo y la revela al deslizar hacia arriba.', 'venezia-sticky-header' ),
+				'condition'    => [
+					'venezia_enable_sticky_effects' => 'yes',
+					'venezia_make_sticky'           => 'yes',
+				],
+			]
+		);
+
+		// Offset de inicio del sticky.
+		$element->add_control(
+			'venezia_sticky_start_offset',
+			[
+				'label'       => esc_html__( 'Punto de Inicio Sticky (px)', 'venezia-sticky-header' ),
+				'type'        => Controls_Manager::SLIDER,
+				'size_units'  => [ 'px' ],
+				'range'       => [
+					'px' => [
+						'min'  => 0,
+						'max'  => 1000,
+						'step' => 10,
+					],
+				],
+				'default'     => [
+					'unit' => 'px',
+					'size' => 0,
+				],
+				'description' => esc_html__( 'Distancia de scroll necesaria antes de que la cabecera se fije arriba.', 'venezia-sticky-header' ),
+				'condition'   => [
+					'venezia_enable_sticky_effects' => 'yes',
+					'venezia_make_sticky'           => 'yes',
+				],
+			]
+		);
+
+		// Desactivar en dispositivos.
+		$element->add_control(
+			'venezia_disable_on',
+			[
+				'label'       => esc_html__( 'Desactivar Sticky en', 'venezia-sticky-header' ),
+				'type'        => Controls_Manager::SELECT2,
+				'multiple'    => true,
+				'options'     => [
+					'desktop' => esc_html__( 'Escritorio (Desktop)', 'venezia-sticky-header' ),
+					'tablet'  => esc_html__( 'Tableta (Tablet)', 'venezia-sticky-header' ),
+					'mobile'  => esc_html__( 'Móvil (Mobile)', 'venezia-sticky-header' ),
+				],
+				'default'     => [],
+				'label_block' => true,
+				'description' => esc_html__( 'Selecciona los dispositivos donde la cabecera no debe fijarse.', 'venezia-sticky-header' ),
+				'condition'   => [
+					'venezia_enable_sticky_effects' => 'yes',
+					'venezia_make_sticky'           => 'yes',
+				],
+			]
+		);
+
 		// Distancia de scroll (offset).
 		$element->add_control(
 			'venezia_scroll_offset',

@@ -747,6 +747,9 @@ class Elementor_Controls {
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
 					'{{WRAPPER}}.venezia-header-scrolled .elementor-icon, {{WRAPPER}}.venezia-header-scrolled .elementor-icon i, {{WRAPPER}}.venezia-header-scrolled .elementor-icon svg, {{WRAPPER}}.venezia-header-scrolled .elementor-social-icon, {{WRAPPER}}.venezia-header-scrolled .elementor-widget-icon i' => 'color: {{VALUE}} !important; fill: {{VALUE}} !important; stroke: {{VALUE}} !important;',
+					'{{WRAPPER}}.venezia-header-scrolled .acodesign-wishlist-counter-link, {{WRAPPER}}.venezia-header-scrolled .acodesign-wishlist-counter-link svg, {{WRAPPER}}.venezia-header-scrolled .acodesign-wishlist-counter-link svg path' => 'color: {{VALUE}} !important; stroke: {{VALUE}} !important;',
+					'{{WRAPPER}}.venezia-header-scrolled .elementor-widget-woocommerce-menu-cart .elementor-button-icon svg, {{WRAPPER}}.venezia-header-scrolled .elementor-widget-woocommerce-menu-cart .elementor-button-icon svg path' => 'color: {{VALUE}} !important; fill: {{VALUE}} !important;',
+					'{{WRAPPER}}.venezia-header-scrolled .elementor-widget-woocommerce-menu-cart .woocommerce-Price-amount' => 'color: {{VALUE}} !important;',
 				],
 				'condition' => [
 					'venezia_enable_sticky_effects' => 'yes',
@@ -762,6 +765,9 @@ class Elementor_Controls {
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
 					'{{WRAPPER}}.venezia-header-scrolled .elementor-icon:hover, {{WRAPPER}}.venezia-header-scrolled .elementor-icon:hover i, {{WRAPPER}}.venezia-header-scrolled .elementor-icon:hover svg, {{WRAPPER}}.venezia-header-scrolled .elementor-social-icon:hover' => 'color: {{VALUE}} !important; fill: {{VALUE}} !important; stroke: {{VALUE}} !important;',
+					'{{WRAPPER}}.venezia-header-scrolled .acodesign-wishlist-counter-link:hover, {{WRAPPER}}.venezia-header-scrolled .acodesign-wishlist-counter-link:hover svg, {{WRAPPER}}.venezia-header-scrolled .acodesign-wishlist-counter-link:hover svg path' => 'color: {{VALUE}} !important; stroke: {{VALUE}} !important;',
+					'{{WRAPPER}}.venezia-header-scrolled .elementor-widget-woocommerce-menu-cart .elementor-menu-cart__toggle_button:hover .elementor-button-icon svg, {{WRAPPER}}.venezia-header-scrolled .elementor-widget-woocommerce-menu-cart .elementor-menu-cart__toggle_button:hover .elementor-button-icon svg path' => 'color: {{VALUE}} !important; fill: {{VALUE}} !important;',
+					'{{WRAPPER}}.venezia-header-scrolled .elementor-widget-woocommerce-menu-cart .elementor-menu-cart__toggle_button:hover .woocommerce-Price-amount' => 'color: {{VALUE}} !important;',
 				],
 				'condition' => [
 					'venezia_enable_sticky_effects' => 'yes',

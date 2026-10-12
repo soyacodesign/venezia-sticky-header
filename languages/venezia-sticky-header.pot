@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-10-12T11:51:30+00:00\n"
+"POT-Creation-Date: 2026-10-12T13:52:26+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: venezia-sticky-header\n"
@@ -98,7 +98,7 @@ msgid "Sticky Start Offset (px)"
 msgstr ""
 
 #: includes/class-elementor-controls.php:127
-msgid "Scroll distance required before header sticks to top."
+msgid "Extra scroll offset past the header's natural position before it sticks."
 msgstr ""
 
 #: includes/class-elementor-controls.php:139
@@ -294,7 +294,7 @@ msgid "General Links Color"
 msgstr ""
 
 #. translators: 1: Plugin name, 2: Elementor link
-#: venezia-sticky-header.php:61
+#: venezia-sticky-header.php:65
 #, php-format
 msgid "\"%1$s\" requires %2$s to be installed and active."
 msgstr ""

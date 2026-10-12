@@ -99,8 +99,8 @@ msgid "Sticky Start Offset (px)"
 msgstr "Punto de Inicio Sticky (px)"
 
 #: includes/class-elementor-controls.php:127
-msgid "Scroll distance required before header sticks to top."
-msgstr "Distancia de scroll requerida antes de que la cabecera se fije arriba."
+msgid "Extra scroll offset past the header's natural position before it sticks."
+msgstr "Distancia de scroll adicional tras la posición natural de la cabecera antes de fijarse."
 
 #: includes/class-elementor-controls.php:139
 msgid "Disable Sticky On"

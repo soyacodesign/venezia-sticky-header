@@ -150,7 +150,8 @@
 
 		// 1. Sticky position & spacer (F3 start offset & T1.2 CLS)
 		if (isMakeSticky) {
-			var shouldBeSticky = currentScrollY >= startOffset;
+			var triggerPoint = entry.initialTop + startOffset;
+			var shouldBeSticky = currentScrollY >= triggerPoint;
 			if (shouldBeSticky !== entry.isStickyActive) {
 				entry.isStickyActive = shouldBeSticky;
 				if (shouldBeSticky) {
@@ -242,10 +243,15 @@
 				}
 			}
 
+			var currentScrollY = window.pageYOffset || document.documentElement.scrollTop || 0;
+			var rect = header.getBoundingClientRect();
+			var initialTop = Math.round(rect.top + currentScrollY);
+
 			var entry = {
 				header: header,
 				offset: offset,
 				startOffset: startOffset,
+				initialTop: initialTop,
 				isMakeSticky: isMakeSticky,
 				isHideOnScroll: isHideOnScroll,
 				altLogoUrl: altLogoUrl,
@@ -257,8 +263,31 @@
 			};
 
 			registeredHeaders.push(entry);
-			evaluateHeader(entry, window.pageYOffset || document.documentElement.scrollTop || 0, 0);
+			evaluateHeader(entry, currentScrollY, 0);
 		});
+	}
+
+	/**
+	 * Recalculate natural positions on window resize.
+	 */
+	var resizeTimeout = null;
+	function onWindowResize() {
+		if (resizeTimeout) {
+			clearTimeout(resizeTimeout);
+		}
+		resizeTimeout = setTimeout(function() {
+			var currentScrollY = window.pageYOffset || document.documentElement.scrollTop || 0;
+			for (var i = 0; i < registeredHeaders.length; i++) {
+				var entry = registeredHeaders[i];
+				if (!entry.isStickyActive) {
+					var rect = entry.header.getBoundingClientRect();
+					entry.initialTop = Math.round(rect.top + currentScrollY);
+				} else if (entry.spacer) {
+					var spacerRect = entry.spacer.getBoundingClientRect();
+					entry.initialTop = Math.round(spacerRect.top + currentScrollY);
+				}
+			}
+		}, 150);
 	}
 
 	/**
@@ -290,6 +319,7 @@
 
 	// Single global scroll listener with passive flag (T2.1)
 	window.addEventListener('scroll', requestTick, { passive: true });
+	window.addEventListener('resize', onWindowResize, { passive: true });
 
 	if (document.readyState === 'loading') {
 		document.addEventListener('DOMContentLoaded', initVeneziaHeaders);

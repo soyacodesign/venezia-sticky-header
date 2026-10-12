@@ -124,7 +124,7 @@ class Elementor_Controls {
 					'unit' => 'px',
 					'size' => 0,
 				],
-				'description' => esc_html__( 'Scroll distance required before header sticks to top.', 'venezia-sticky-header' ),
+				'description' => esc_html__( 'Extra scroll offset past the header\'s natural position before it sticks.', 'venezia-sticky-header' ),
 				'condition'   => [
 					'venezia_enable_sticky_effects' => 'yes',
 					'venezia_make_sticky'           => 'yes',

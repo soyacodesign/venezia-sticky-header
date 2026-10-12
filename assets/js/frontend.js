@@ -156,10 +156,14 @@
 				entry.isStickyActive = shouldBeSticky;
 				if (shouldBeSticky) {
 					header.classList.add('venezia-is-sticky');
-					ensureSpacer(entry);
+					if (!entry.isTransparent) {
+						ensureSpacer(entry);
+					}
 				} else {
 					header.classList.remove('venezia-is-sticky');
-					removeSpacer(entry);
+					if (!entry.isTransparent) {
+						removeSpacer(entry);
+					}
 				}
 			}
 		}
@@ -233,6 +237,7 @@
 			var altLogoUrl = header.getAttribute('data-venezia-logo-alt');
 			var isMakeSticky = header.getAttribute('data-venezia-make-sticky') === 'yes';
 			var isHideOnScroll = header.getAttribute('data-venezia-hide-scroll') === 'yes';
+			var isTransparent = header.getAttribute('data-venezia-transparent') === 'yes' || header.classList.contains('venezia-transparent-header');
 
 			var logoImg = null;
 			if (altLogoUrl) {
@@ -254,6 +259,7 @@
 				initialTop: initialTop,
 				isMakeSticky: isMakeSticky,
 				isHideOnScroll: isHideOnScroll,
+				isTransparent: isTransparent,
 				altLogoUrl: altLogoUrl,
 				logoImg: logoImg,
 				spacer: null,

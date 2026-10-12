@@ -88,6 +88,23 @@ class Elementor_Controls {
 			]
 		);
 
+		// Cabecera transparente / Overlay encima del Hero.
+		$element->add_control(
+			'venezia_transparent_header',
+			[
+				'label'        => esc_html__( 'Transparent Header (Hero Overlay)', 'venezia-sticky-header' ),
+				'type'         => Controls_Manager::SWITCHER,
+				'label_on'     => esc_html__( 'Yes', 'venezia-sticky-header' ),
+				'label_off'    => esc_html__( 'No', 'venezia-sticky-header' ),
+				'return_value' => 'yes',
+				'default'      => '',
+				'description'  => esc_html__( 'Overlays header on top of the hero banner with a transparent background until scroll.', 'venezia-sticky-header' ),
+				'condition'    => [
+					'venezia_enable_sticky_effects' => 'yes',
+				],
+			]
+		);
+
 		// Ocultar al bajar / Mostrar al subir (Hide on Scroll Down).
 		$element->add_control(
 			'venezia_hide_on_scroll',

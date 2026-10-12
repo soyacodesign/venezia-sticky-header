@@ -37,6 +37,12 @@ class Frontend {
 			$element->add_render_attribute( '_wrapper', 'data-venezia-make-sticky', 'yes' );
 		}
 
+		// Transparent header (Hero Overlay).
+		if ( ! empty( $settings['venezia_transparent_header'] ) && 'yes' === $settings['venezia_transparent_header'] ) {
+			$element->add_render_attribute( '_wrapper', 'class', 'venezia-transparent-header' );
+			$element->add_render_attribute( '_wrapper', 'data-venezia-transparent', 'yes' );
+		}
+
 		// Hide on scroll down (T3.1).
 		if ( ! empty( $settings['venezia_hide_on_scroll'] ) && 'yes' === $settings['venezia_hide_on_scroll'] ) {
 			$element->add_render_attribute( '_wrapper', 'data-venezia-hide-scroll', 'yes' );

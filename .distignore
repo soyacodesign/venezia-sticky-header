@@ -1,0 +1,12 @@
+.git/
+.github/
+.kilo/
+docs/
+bin/
+scratch/
+AGENTS.md
+*.log
+.distignore
+.gitignore
+node_modules/
+*.zip

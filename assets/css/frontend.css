@@ -71,7 +71,7 @@
 /* Transición suave para imagen de logo al alternar */
 .venezia-sticky-header .elementor-widget-theme-site-logo img,
 .venezia-sticky-header .elementor-widget-image img {
-	transition: opacity 0.2s ease, filter var(--venezia-trans-duration, 0.35s) ease, max-height var(--venezia-trans-duration, 0.35s) ease, transform var(--venezia-trans-duration, 0.35s) ease;
+	transition: opacity 0.2s ease, filter var(--venezia-trans-duration, 0.35s) ease, transform var(--venezia-trans-duration, 0.35s) ease;
 }
 
 /* Soporte y posición para submenús desplegables al fijar cabecera (F9) */

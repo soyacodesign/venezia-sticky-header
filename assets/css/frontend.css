@@ -36,7 +36,7 @@
 /* will-change activo solo durante scroll/fijación */
 .venezia-sticky-header.venezia-is-sticky,
 .venezia-sticky-header.venezia-header-scrolled {
-	will-change: transform, background-color, backdrop-filter;
+	will-change: transform;
 }
 
 /* Ocultar al bajar / Mostrar al subir (F1) */

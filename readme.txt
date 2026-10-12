@@ -24,3 +24,32 @@ Venezia is a lightweight, high-performance plugin for Elementor that adds native
 * Start offset threshold and responsive device toggles.
 * Real-time preview toggle inside Elementor Editor.
 * Zero external bloat, pure vanilla JavaScript, and 60fps GPU-accelerated CSS transitions.
+
+== Installation ==
+
+1. Upload the plugin files to the `/wp-content/plugins/venezia-sticky-header` directory, or install the plugin through the WordPress plugins screen directly.
+2. Activate the plugin through the 'Plugins' screen in WordPress.
+3. Edit your header Template or Page using Elementor.
+4. Select your Container or Section, go to the Advanced tab, and open the "Venezia — Sticky Header Effects" panel.
+5. Turn on "Enable Scroll Effects" and customize your options.
+
+== Frequently Asked Questions ==
+
+= Does it work with Flexbox Containers and Sections? =
+Yes. Venezia fully supports both modern Flexbox Containers and legacy Sections.
+
+= Does it require Elementor Pro? =
+No, it works seamlessly with both Elementor Free and Elementor Pro.
+
+= How does it prevent layout shifts (CLS)? =
+When your sticky header transitions to a fixed position, Venezia dynamically manages layout spacing to ensure the rest of your page never jumps (CLS = 0).
+
+== Changelog ==
+
+= 0.0.1 =
+* Initial release with 60fps GPU animations, layout spacer, responsive toggles, and live editor preview.
+
+== Upgrade Notice ==
+
+= 0.0.1 =
+Initial release.

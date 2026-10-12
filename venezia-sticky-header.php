@@ -39,10 +39,14 @@ add_action( 'init', 'venezia_sticky_header_load_textdomain' );
  * Bootstrap Venezia after Elementor is loaded.
  */
 function venezia_sticky_header_init() {
+	if ( ! did_action( 'elementor/loaded' ) ) {
+		return;
+	}
+
 	require_once VENEZIA_PATH . 'includes/class-plugin.php';
 	\Venezia\Plugin::instance();
 }
-add_action( 'elementor/loaded', 'venezia_sticky_header_init' );
+add_action( 'plugins_loaded', 'venezia_sticky_header_init', 20 );
 
 /**
  * Notice if Elementor is not active.

@@ -44,13 +44,13 @@ class Elementor_Controls {
 		$element->add_control(
 			'venezia_enable_sticky_effects',
 			[
-				'label'        => esc_html__( 'Habilitar Efectos al Scroll', 'venezia-sticky-header' ),
+				'label'        => esc_html__( 'Enable Scroll Effects', 'venezia-sticky-header' ),
 				'type'         => Controls_Manager::SWITCHER,
-				'label_on'     => esc_html__( 'Sí', 'venezia-sticky-header' ),
+				'label_on'     => esc_html__( 'Yes', 'venezia-sticky-header' ),
 				'label_off'    => esc_html__( 'No', 'venezia-sticky-header' ),
 				'return_value' => 'yes',
 				'default'      => '',
-				'description'  => esc_html__( 'Aplica los cambios de estilo únicamente cuando se haga scroll hacia abajo.', 'venezia-sticky-header' ),
+				'description'  => esc_html__( 'Apply style transitions only when scrolling down.', 'venezia-sticky-header' ),
 			]
 		);
 
@@ -58,13 +58,13 @@ class Elementor_Controls {
 		$element->add_control(
 			'venezia_preview_sticky',
 			[
-				'label'        => esc_html__( '👁️ Vista Previa en Editor', 'venezia-sticky-header' ),
+				'label'        => esc_html__( '👁️ Preview in Editor', 'venezia-sticky-header' ),
 				'type'         => Controls_Manager::SWITCHER,
-				'label_on'     => esc_html__( 'Activo', 'venezia-sticky-header' ),
+				'label_on'     => esc_html__( 'Active', 'venezia-sticky-header' ),
 				'label_off'    => esc_html__( 'Normal', 'venezia-sticky-header' ),
 				'return_value' => 'yes',
 				'default'      => '',
-				'description'  => esc_html__( 'Activa temporalmente la apariencia de scroll en el editor para previsualizar los colores.', 'venezia-sticky-header' ),
+				'description'  => esc_html__( 'Temporarily preview scroll appearance inside Elementor editor.', 'venezia-sticky-header' ),
 				'condition'    => [
 					'venezia_enable_sticky_effects' => 'yes',
 				],
@@ -75,13 +75,13 @@ class Elementor_Controls {
 		$element->add_control(
 			'venezia_make_sticky',
 			[
-				'label'        => esc_html__( 'Fijar Cabecera (Sticky Header)', 'venezia-sticky-header' ),
+				'label'        => esc_html__( 'Sticky Header', 'venezia-sticky-header' ),
 				'type'         => Controls_Manager::SWITCHER,
-				'label_on'     => esc_html__( 'Sí', 'venezia-sticky-header' ),
+				'label_on'     => esc_html__( 'Yes', 'venezia-sticky-header' ),
 				'label_off'    => esc_html__( 'No', 'venezia-sticky-header' ),
 				'return_value' => 'yes',
 				'default'      => 'yes',
-				'description'  => esc_html__( 'Mantiene la cabecera fija arriba en pantalla.', 'venezia-sticky-header' ),
+				'description'  => esc_html__( 'Fixes header at the top of the viewport.', 'venezia-sticky-header' ),
 				'condition'    => [
 					'venezia_enable_sticky_effects' => 'yes',
 				],
@@ -92,13 +92,13 @@ class Elementor_Controls {
 		$element->add_control(
 			'venezia_hide_on_scroll',
 			[
-				'label'        => esc_html__( 'Ocultar al Bajar / Mostrar al Subir', 'venezia-sticky-header' ),
+				'label'        => esc_html__( 'Hide on Scroll Down', 'venezia-sticky-header' ),
 				'type'         => Controls_Manager::SWITCHER,
-				'label_on'     => esc_html__( 'Sí', 'venezia-sticky-header' ),
+				'label_on'     => esc_html__( 'Yes', 'venezia-sticky-header' ),
 				'label_off'    => esc_html__( 'No', 'venezia-sticky-header' ),
 				'return_value' => 'yes',
 				'default'      => '',
-				'description'  => esc_html__( 'Oculta la cabecera automáticamente al deslizar hacia abajo y la revela al deslizar hacia arriba.', 'venezia-sticky-header' ),
+				'description'  => esc_html__( 'Hides header when scrolling down and reveals it when scrolling up.', 'venezia-sticky-header' ),
 				'condition'    => [
 					'venezia_enable_sticky_effects' => 'yes',
 					'venezia_make_sticky'           => 'yes',
@@ -110,7 +110,7 @@ class Elementor_Controls {
 		$element->add_control(
 			'venezia_sticky_start_offset',
 			[
-				'label'       => esc_html__( 'Punto de Inicio Sticky (px)', 'venezia-sticky-header' ),
+				'label'       => esc_html__( 'Sticky Start Offset (px)', 'venezia-sticky-header' ),
 				'type'        => Controls_Manager::SLIDER,
 				'size_units'  => [ 'px' ],
 				'range'       => [
@@ -124,7 +124,7 @@ class Elementor_Controls {
 					'unit' => 'px',
 					'size' => 0,
 				],
-				'description' => esc_html__( 'Distancia de scroll necesaria antes de que la cabecera se fije arriba.', 'venezia-sticky-header' ),
+				'description' => esc_html__( 'Scroll distance required before header sticks to top.', 'venezia-sticky-header' ),
 				'condition'   => [
 					'venezia_enable_sticky_effects' => 'yes',
 					'venezia_make_sticky'           => 'yes',
@@ -136,17 +136,17 @@ class Elementor_Controls {
 		$element->add_control(
 			'venezia_disable_on',
 			[
-				'label'       => esc_html__( 'Desactivar Sticky en', 'venezia-sticky-header' ),
+				'label'       => esc_html__( 'Disable Sticky On', 'venezia-sticky-header' ),
 				'type'        => Controls_Manager::SELECT2,
 				'multiple'    => true,
 				'options'     => [
-					'desktop' => esc_html__( 'Escritorio (Desktop)', 'venezia-sticky-header' ),
-					'tablet'  => esc_html__( 'Tableta (Tablet)', 'venezia-sticky-header' ),
-					'mobile'  => esc_html__( 'Móvil (Mobile)', 'venezia-sticky-header' ),
+					'desktop' => esc_html__( 'Desktop', 'venezia-sticky-header' ),
+					'tablet'  => esc_html__( 'Tablet', 'venezia-sticky-header' ),
+					'mobile'  => esc_html__( 'Mobile', 'venezia-sticky-header' ),
 				],
 				'default'     => [],
 				'label_block' => true,
-				'description' => esc_html__( 'Selecciona los dispositivos donde la cabecera no debe fijarse.', 'venezia-sticky-header' ),
+				'description' => esc_html__( 'Select device viewports where sticky header should be disabled.', 'venezia-sticky-header' ),
 				'condition'   => [
 					'venezia_enable_sticky_effects' => 'yes',
 					'venezia_make_sticky'           => 'yes',
@@ -158,7 +158,7 @@ class Elementor_Controls {
 		$element->add_control(
 			'venezia_scroll_offset',
 			[
-				'label'       => esc_html__( 'Distancia de Scroll para Activar (px)', 'venezia-sticky-header' ),
+				'label'       => esc_html__( 'Scroll Offset Threshold (px)', 'venezia-sticky-header' ),
 				'type'        => Controls_Manager::SLIDER,
 				'size_units'  => [ 'px' ],
 				'range'       => [
@@ -172,7 +172,7 @@ class Elementor_Controls {
 					'unit' => 'px',
 					'size' => 50,
 				],
-				'description' => esc_html__( 'Píxeles de scroll hacia abajo necesarios antes de activar los colores y efectos.', 'venezia-sticky-header' ),
+				'description' => esc_html__( 'Pixels of scroll down before activating styles and colors.', 'venezia-sticky-header' ),
 				'condition'   => [
 					'venezia_enable_sticky_effects' => 'yes',
 				],
@@ -183,7 +183,7 @@ class Elementor_Controls {
 		$element->add_control(
 			'venezia_transition_duration',
 			[
-				'label'      => esc_html__( 'Duración de Transición (segundos)', 'venezia-sticky-header' ),
+				'label'      => esc_html__( 'Transition Duration (seconds)', 'venezia-sticky-header' ),
 				'type'       => Controls_Manager::SLIDER,
 				'size_units' => [ 's' ],
 				'range'      => [
@@ -212,7 +212,7 @@ class Elementor_Controls {
 		$element->add_control(
 			'venezia_heading_header',
 			[
-				'label'     => esc_html__( 'Cabecera y Fondo al Scrollear', 'venezia-sticky-header' ),
+				'label'     => esc_html__( 'Header & Background on Scroll', 'venezia-sticky-header' ),
 				'type'      => Controls_Manager::HEADING,
 				'separator' => 'before',
 				'condition' => [
@@ -225,7 +225,7 @@ class Elementor_Controls {
 		$element->add_control(
 			'venezia_header_bg_color',
 			[
-				'label'     => esc_html__( 'Color de Fondo Sticky', 'venezia-sticky-header' ),
+				'label'     => esc_html__( 'Sticky Background Color', 'venezia-sticky-header' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
 					'{{WRAPPER}}.venezia-header-scrolled' => 'background-color: {{VALUE}} !important;',
@@ -240,7 +240,7 @@ class Elementor_Controls {
 		$element->add_control(
 			'venezia_header_blur',
 			[
-				'label'      => esc_html__( 'Desenfoque / Blur (Glassmorphism)', 'venezia-sticky-header' ),
+				'label'      => esc_html__( 'Blur Effect (Glassmorphism)', 'venezia-sticky-header' ),
 				'type'       => Controls_Manager::SLIDER,
 				'size_units' => [ 'px' ],
 				'range'      => [
@@ -263,7 +263,7 @@ class Elementor_Controls {
 		$element->add_control(
 			'venezia_header_border_color',
 			[
-				'label'     => esc_html__( 'Color Borde Inferior', 'venezia-sticky-header' ),
+				'label'     => esc_html__( 'Bottom Border Color', 'venezia-sticky-header' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
 					'{{WRAPPER}}.venezia-header-scrolled' => 'border-bottom-color: {{VALUE}} !important;',
@@ -277,7 +277,7 @@ class Elementor_Controls {
 		$element->add_control(
 			'venezia_header_border_width',
 			[
-				'label'      => esc_html__( 'Grosor Borde Inferior (px)', 'venezia-sticky-header' ),
+				'label'      => esc_html__( 'Bottom Border Width (px)', 'venezia-sticky-header' ),
 				'type'       => Controls_Manager::SLIDER,
 				'size_units' => [ 'px' ],
 				'range'      => [
@@ -301,7 +301,7 @@ class Elementor_Controls {
 			Group_Control_Box_Shadow::get_type(),
 			[
 				'name'      => 'venezia_header_box_shadow',
-				'label'     => esc_html__( 'Sombra al Scrollear', 'venezia-sticky-header' ),
+				'label'     => esc_html__( 'Box Shadow on Scroll', 'venezia-sticky-header' ),
 				'selector'  => '{{WRAPPER}}.venezia-header-scrolled',
 				'condition' => [
 					'venezia_enable_sticky_effects' => 'yes',
@@ -313,7 +313,7 @@ class Elementor_Controls {
 		$element->add_responsive_control(
 			'venezia_header_padding',
 			[
-				'label'      => esc_html__( 'Padding Sticky (Achicar Cabecera)', 'venezia-sticky-header' ),
+				'label'      => esc_html__( 'Sticky Padding (Shrink Header)', 'venezia-sticky-header' ),
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => [ 'px', 'em', '%' ],
 				'selectors'  => [
@@ -329,7 +329,7 @@ class Elementor_Controls {
 		$element->add_responsive_control(
 			'venezia_header_min_height',
 			[
-				'label'      => esc_html__( 'Altura Mínima Sticky (px)', 'venezia-sticky-header' ),
+				'label'      => esc_html__( 'Sticky Minimum Height (px)', 'venezia-sticky-header' ),
 				'type'       => Controls_Manager::SLIDER,
 				'size_units' => [ 'px' ],
 				'range'      => [
@@ -354,7 +354,7 @@ class Elementor_Controls {
 		$element->add_control(
 			'venezia_heading_logo',
 			[
-				'label'     => esc_html__( 'Logo al Scrollear', 'venezia-sticky-header' ),
+				'label'     => esc_html__( 'Logo on Scroll', 'venezia-sticky-header' ),
 				'type'      => Controls_Manager::HEADING,
 				'separator' => 'before',
 				'condition' => [
@@ -367,13 +367,13 @@ class Elementor_Controls {
 		$element->add_control(
 			'venezia_logo_change_image',
 			[
-				'label'        => esc_html__( 'Cambiar Imagen de Logo al Scrollear', 'venezia-sticky-header' ),
+				'label'        => esc_html__( 'Change Logo Image on Scroll', 'venezia-sticky-header' ),
 				'type'         => Controls_Manager::SWITCHER,
-				'label_on'     => esc_html__( 'Sí', 'venezia-sticky-header' ),
+				'label_on'     => esc_html__( 'Yes', 'venezia-sticky-header' ),
 				'label_off'    => esc_html__( 'No', 'venezia-sticky-header' ),
 				'return_value' => 'yes',
 				'default'      => '',
-				'description'  => esc_html__( 'Muestra un archivo de logo diferente cuando se hace scroll (ej. versión oscura para fondo claro).', 'venezia-sticky-header' ),
+				'description'  => esc_html__( 'Show an alternate logo image when scrolling (e.g. dark logo for light sticky header).', 'venezia-sticky-header' ),
 				'condition'    => [
 					'venezia_enable_sticky_effects' => 'yes',
 				],
@@ -383,7 +383,7 @@ class Elementor_Controls {
 		$element->add_control(
 			'venezia_logo_scroll_image',
 			[
-				'label'       => esc_html__( 'Logo Alternativo para Scroll', 'venezia-sticky-header' ),
+				'label'       => esc_html__( 'Alternate Logo for Scroll', 'venezia-sticky-header' ),
 				'type'        => Controls_Manager::MEDIA,
 				'default'     => [
 					'url' => '',
@@ -392,7 +392,7 @@ class Elementor_Controls {
 					'venezia_enable_sticky_effects' => 'yes',
 					'venezia_logo_change_image'     => 'yes',
 				],
-				'description' => esc_html__( 'Sube o selecciona el logo que se mostrará al hacer scroll.', 'venezia-sticky-header' ),
+				'description' => esc_html__( 'Select or upload alternate logo displayed on scroll.', 'venezia-sticky-header' ),
 			]
 		);
 
@@ -400,7 +400,7 @@ class Elementor_Controls {
 		$element->add_control(
 			'venezia_logo_invert',
 			[
-				'label'       => esc_html__( 'Invertir Color de Logo (%)', 'venezia-sticky-header' ),
+				'label'       => esc_html__( 'Invert Logo Color (%)', 'venezia-sticky-header' ),
 				'type'        => Controls_Manager::SLIDER,
 				'size_units'  => [ '%' ],
 				'range'       => [
@@ -413,7 +413,7 @@ class Elementor_Controls {
 				'selectors'   => [
 					'{{WRAPPER}}.venezia-header-scrolled .elementor-widget-theme-site-logo img, {{WRAPPER}}.venezia-header-scrolled .elementor-widget-image img, {{WRAPPER}}.venezia-header-scrolled .custom-logo' => 'filter: invert({{SIZE}}%) !important;',
 				],
-				'description' => esc_html__( 'Útil si el logo es blanco y quieres que se vuelva negro (100%) sin subir otra imagen.', 'venezia-sticky-header' ),
+				'description' => esc_html__( 'Inverts logo color with CSS filter (useful to turn white logo to black without uploading another file).', 'venezia-sticky-header' ),
 				'condition'   => [
 					'venezia_enable_sticky_effects' => 'yes',
 				],
@@ -424,7 +424,7 @@ class Elementor_Controls {
 		$element->add_control(
 			'venezia_logo_brightness',
 			[
-				'label'      => esc_html__( 'Brillo del Logo (%)', 'venezia-sticky-header' ),
+				'label'      => esc_html__( 'Logo Brightness (%)', 'venezia-sticky-header' ),
 				'type'       => Controls_Manager::SLIDER,
 				'size_units' => [ '%' ],
 				'range'      => [
@@ -447,7 +447,7 @@ class Elementor_Controls {
 		$element->add_control(
 			'venezia_logo_svg_color',
 			[
-				'label'     => esc_html__( 'Color Logo (SVG Relleno / Texto)', 'venezia-sticky-header' ),
+				'label'     => esc_html__( 'Logo Color (SVG Fill / Text)', 'venezia-sticky-header' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
 					'{{WRAPPER}}.venezia-header-scrolled .elementor-widget-theme-site-logo svg path, {{WRAPPER}}.venezia-header-scrolled .elementor-widget-image svg path, {{WRAPPER}}.venezia-header-scrolled .elementor-widget-theme-site-logo svg, {{WRAPPER}}.venezia-header-scrolled .elementor-widget-image svg' => 'fill: {{VALUE}} !important; color: {{VALUE}} !important;',
@@ -462,7 +462,7 @@ class Elementor_Controls {
 		$element->add_responsive_control(
 			'venezia_logo_max_height',
 			[
-				'label'      => esc_html__( 'Altura Máxima del Logo Sticky (px)', 'venezia-sticky-header' ),
+				'label'      => esc_html__( 'Sticky Logo Maximum Height (px)', 'venezia-sticky-header' ),
 				'type'       => Controls_Manager::SLIDER,
 				'size_units' => [ 'px' ],
 				'range'      => [
@@ -487,7 +487,7 @@ class Elementor_Controls {
 		$element->add_control(
 			'venezia_heading_menu',
 			[
-				'label'     => esc_html__( 'Menú de Navegación al Scrollear', 'venezia-sticky-header' ),
+				'label'     => esc_html__( 'Navigation Menu on Scroll', 'venezia-sticky-header' ),
 				'type'      => Controls_Manager::HEADING,
 				'separator' => 'before',
 				'condition' => [
@@ -500,7 +500,7 @@ class Elementor_Controls {
 		$element->add_control(
 			'venezia_menu_item_color',
 			[
-				'label'     => esc_html__( 'Color de Enlaces del Menú', 'venezia-sticky-header' ),
+				'label'     => esc_html__( 'Menu Link Color', 'venezia-sticky-header' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
 					'{{WRAPPER}}.venezia-header-scrolled .elementor-nav-menu .elementor-item, {{WRAPPER}}.venezia-header-scrolled .elementor-nav-menu--main a, {{WRAPPER}}.venezia-header-scrolled .e-n-menu .e-n-menu-item-title' => 'color: {{VALUE}} !important;',
@@ -515,7 +515,7 @@ class Elementor_Controls {
 		$element->add_control(
 			'venezia_menu_item_hover_color',
 			[
-				'label'     => esc_html__( 'Color Enlaces al Pasar Ratón (Hover)', 'venezia-sticky-header' ),
+				'label'     => esc_html__( 'Menu Link Hover Color', 'venezia-sticky-header' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
 					'{{WRAPPER}}.venezia-header-scrolled .elementor-nav-menu .elementor-item:hover, {{WRAPPER}}.venezia-header-scrolled .elementor-nav-menu--main a:hover, {{WRAPPER}}.venezia-header-scrolled .e-n-menu .e-n-menu-item-title:hover' => 'color: {{VALUE}} !important;',
@@ -530,7 +530,7 @@ class Elementor_Controls {
 		$element->add_control(
 			'venezia_menu_item_active_color',
 			[
-				'label'     => esc_html__( 'Color Enlace Activo', 'venezia-sticky-header' ),
+				'label'     => esc_html__( 'Active Menu Link Color', 'venezia-sticky-header' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
 					'{{WRAPPER}}.venezia-header-scrolled .elementor-nav-menu .elementor-item.elementor-item-active, {{WRAPPER}}.venezia-header-scrolled .e-n-menu .e-n-menu-item.e-active .e-n-menu-item-title' => 'color: {{VALUE}} !important;',
@@ -545,7 +545,7 @@ class Elementor_Controls {
 		$element->add_control(
 			'venezia_menu_pointer_color',
 			[
-				'label'     => esc_html__( 'Color de Subrayado / Puntero', 'venezia-sticky-header' ),
+				'label'     => esc_html__( 'Menu Pointer / Underline Color', 'venezia-sticky-header' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
 					'{{WRAPPER}}.venezia-header-scrolled .elementor-nav-menu .elementor-item:before, {{WRAPPER}}.venezia-header-scrolled .elementor-nav-menu .elementor-item:after' => 'background-color: {{VALUE}} !important; border-color: {{VALUE}} !important;',
@@ -560,7 +560,7 @@ class Elementor_Controls {
 		$element->add_control(
 			'venezia_menu_toggle_color',
 			[
-				'label'     => esc_html__( 'Color Icono Menú Móvil (Hamburguesa)', 'venezia-sticky-header' ),
+				'label'     => esc_html__( 'Mobile Menu Toggle Color (Hamburger)', 'venezia-sticky-header' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
 					'{{WRAPPER}}.venezia-header-scrolled .elementor-menu-toggle i, {{WRAPPER}}.venezia-header-scrolled .elementor-menu-toggle svg' => 'color: {{VALUE}} !important; fill: {{VALUE}} !important;',
@@ -575,7 +575,7 @@ class Elementor_Controls {
 		$element->add_control(
 			'venezia_menu_dropdown_bg',
 			[
-				'label'     => esc_html__( 'Fondo Submenú Desplegable', 'venezia-sticky-header' ),
+				'label'     => esc_html__( 'Dropdown Submenu Background', 'venezia-sticky-header' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
 					'{{WRAPPER}}.venezia-header-scrolled .elementor-nav-menu--dropdown, {{WRAPPER}}.venezia-header-scrolled .elementor-sub-item' => 'background-color: {{VALUE}} !important;',
@@ -590,7 +590,7 @@ class Elementor_Controls {
 		$element->add_control(
 			'venezia_menu_dropdown_color',
 			[
-				'label'     => esc_html__( 'Color Texto en Submenú', 'venezia-sticky-header' ),
+				'label'     => esc_html__( 'Dropdown Submenu Text Color', 'venezia-sticky-header' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
 					'{{WRAPPER}}.venezia-header-scrolled .elementor-sub-item, {{WRAPPER}}.venezia-header-scrolled .elementor-nav-menu--dropdown a' => 'color: {{VALUE}} !important;',
@@ -607,7 +607,7 @@ class Elementor_Controls {
 		$element->add_control(
 			'venezia_heading_buttons',
 			[
-				'label'     => esc_html__( 'Botones al Scrollear', 'venezia-sticky-header' ),
+				'label'     => esc_html__( 'Buttons on Scroll', 'venezia-sticky-header' ),
 				'type'      => Controls_Manager::HEADING,
 				'separator' => 'before',
 				'condition' => [
@@ -620,7 +620,7 @@ class Elementor_Controls {
 		$element->add_control(
 			'venezia_button_text_color',
 			[
-				'label'     => esc_html__( 'Color de Texto del Botón', 'venezia-sticky-header' ),
+				'label'     => esc_html__( 'Button Text Color', 'venezia-sticky-header' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
 					'{{WRAPPER}}.venezia-header-scrolled .elementor-button, {{WRAPPER}}.venezia-header-scrolled .elementor-button .elementor-button-text' => 'color: {{VALUE}} !important;',
@@ -635,7 +635,7 @@ class Elementor_Controls {
 		$element->add_control(
 			'venezia_button_bg_color',
 			[
-				'label'     => esc_html__( 'Color de Fondo del Botón', 'venezia-sticky-header' ),
+				'label'     => esc_html__( 'Button Background Color', 'venezia-sticky-header' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
 					'{{WRAPPER}}.venezia-header-scrolled .elementor-button' => 'background-color: {{VALUE}} !important;',
@@ -650,7 +650,7 @@ class Elementor_Controls {
 		$element->add_control(
 			'venezia_button_border_color',
 			[
-				'label'     => esc_html__( 'Color de Borde del Botón', 'venezia-sticky-header' ),
+				'label'     => esc_html__( 'Button Border Color', 'venezia-sticky-header' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
 					'{{WRAPPER}}.venezia-header-scrolled .elementor-button' => 'border-color: {{VALUE}} !important;',
@@ -665,7 +665,7 @@ class Elementor_Controls {
 		$element->add_control(
 			'venezia_button_hover_text_color',
 			[
-				'label'     => esc_html__( 'Color de Texto Hover del Botón', 'venezia-sticky-header' ),
+				'label'     => esc_html__( 'Button Hover Text Color', 'venezia-sticky-header' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
 					'{{WRAPPER}}.venezia-header-scrolled .elementor-button:hover, {{WRAPPER}}.venezia-header-scrolled .elementor-button:hover .elementor-button-text' => 'color: {{VALUE}} !important;',
@@ -680,7 +680,7 @@ class Elementor_Controls {
 		$element->add_control(
 			'venezia_button_hover_bg_color',
 			[
-				'label'     => esc_html__( 'Color de Fondo Hover del Botón', 'venezia-sticky-header' ),
+				'label'     => esc_html__( 'Button Hover Background Color', 'venezia-sticky-header' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
 					'{{WRAPPER}}.venezia-header-scrolled .elementor-button:hover' => 'background-color: {{VALUE}} !important;',
@@ -695,7 +695,7 @@ class Elementor_Controls {
 		$element->add_control(
 			'venezia_button_hover_border_color',
 			[
-				'label'     => esc_html__( 'Color de Borde Hover del Botón', 'venezia-sticky-header' ),
+				'label'     => esc_html__( 'Button Hover Border Color', 'venezia-sticky-header' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
 					'{{WRAPPER}}.venezia-header-scrolled .elementor-button:hover' => 'border-color: {{VALUE}} !important;',
@@ -712,7 +712,7 @@ class Elementor_Controls {
 		$element->add_control(
 			'venezia_heading_icons',
 			[
-				'label'     => esc_html__( 'Iconos al Scrollear', 'venezia-sticky-header' ),
+				'label'     => esc_html__( 'Icons on Scroll', 'venezia-sticky-header' ),
 				'type'      => Controls_Manager::HEADING,
 				'separator' => 'before',
 				'condition' => [
@@ -725,7 +725,7 @@ class Elementor_Controls {
 		$element->add_control(
 			'venezia_icon_color',
 			[
-				'label'     => esc_html__( 'Color de Iconos', 'venezia-sticky-header' ),
+				'label'     => esc_html__( 'Icon Color', 'venezia-sticky-header' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
 					'{{WRAPPER}}.venezia-header-scrolled .elementor-icon, {{WRAPPER}}.venezia-header-scrolled .elementor-icon i, {{WRAPPER}}.venezia-header-scrolled .elementor-icon svg, {{WRAPPER}}.venezia-header-scrolled .elementor-social-icon, {{WRAPPER}}.venezia-header-scrolled .elementor-widget-icon i' => 'color: {{VALUE}} !important; fill: {{VALUE}} !important; stroke: {{VALUE}} !important;',
@@ -740,7 +740,7 @@ class Elementor_Controls {
 		$element->add_control(
 			'venezia_icon_hover_color',
 			[
-				'label'     => esc_html__( 'Color de Iconos al Pasar Ratón (Hover)', 'venezia-sticky-header' ),
+				'label'     => esc_html__( 'Icon Hover Color', 'venezia-sticky-header' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
 					'{{WRAPPER}}.venezia-header-scrolled .elementor-icon:hover, {{WRAPPER}}.venezia-header-scrolled .elementor-icon:hover i, {{WRAPPER}}.venezia-header-scrolled .elementor-icon:hover svg, {{WRAPPER}}.venezia-header-scrolled .elementor-social-icon:hover' => 'color: {{VALUE}} !important; fill: {{VALUE}} !important; stroke: {{VALUE}} !important;',
@@ -755,7 +755,7 @@ class Elementor_Controls {
 		$element->add_control(
 			'venezia_icon_bg_color',
 			[
-				'label'     => esc_html__( 'Color de Fondo del Icono', 'venezia-sticky-header' ),
+				'label'     => esc_html__( 'Icon Background Color', 'venezia-sticky-header' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
 					'{{WRAPPER}}.venezia-header-scrolled .elementor-icon, {{WRAPPER}}.venezia-header-scrolled .elementor-social-icon' => 'background-color: {{VALUE}} !important;',
@@ -772,7 +772,7 @@ class Elementor_Controls {
 		$element->add_control(
 			'venezia_heading_typography',
 			[
-				'label'     => esc_html__( 'Textos y Títulos al Scrollear', 'venezia-sticky-header' ),
+				'label'     => esc_html__( 'Typography & Headings on Scroll', 'venezia-sticky-header' ),
 				'type'      => Controls_Manager::HEADING,
 				'separator' => 'before',
 				'condition' => [
@@ -785,7 +785,7 @@ class Elementor_Controls {
 		$element->add_control(
 			'venezia_text_color',
 			[
-				'label'     => esc_html__( 'Color de Títulos y Textos', 'venezia-sticky-header' ),
+				'label'     => esc_html__( 'Headings & Text Color', 'venezia-sticky-header' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
 					'{{WRAPPER}}.venezia-header-scrolled .elementor-heading-title, {{WRAPPER}}.venezia-header-scrolled p, {{WRAPPER}}.venezia-header-scrolled span:not(.elementor-button-text):not(.elementor-screen-only), {{WRAPPER}}.venezia-header-scrolled .elementor-text-editor' => 'color: {{VALUE}} !important;',
@@ -800,7 +800,7 @@ class Elementor_Controls {
 		$element->add_control(
 			'venezia_text_links_color',
 			[
-				'label'     => esc_html__( 'Color de Otros Enlaces Generales', 'venezia-sticky-header' ),
+				'label'     => esc_html__( 'General Links Color', 'venezia-sticky-header' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
 					'{{WRAPPER}}.venezia-header-scrolled a:not(.elementor-item):not(.elementor-button)' => 'color: {{VALUE}} !important;',

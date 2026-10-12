@@ -8,17 +8,19 @@ Stable tag: 0.0.1
 License: GPLv2 or later
 Donate link: https://acodesign.dev/
 
-Controla y personaliza colores de fondo, menú, botones, iconos y logo al hacer scroll en cabeceras fijas directamente desde el panel Avanzado del contenedor de Elementor.
+Customize background colors, navigation menus, buttons, icons, and logo transitions on scroll for sticky headers directly from Elementor.
 
 == Description ==
 
-Venezia es un plugin profesional y ultra-optimizado para Elementor que añade controles nativos al panel "Avanzado" de los Contenedores (y Secciones) para transformar visualmente el Header al hacer scroll:
+Venezia is a lightweight, high-performance plugin for Elementor that adds native controls to the "Advanced" tab of Containers (and Sections) to visually transform your header on scroll:
 
-* Color de Fondo del Header al scrollear (con soporte para efecto desenfoque / Glassmorphism y sombras).
-* Cambio de color de enlaces del Menú de navegación (normal, hover, activo, subrayado y menú móvil).
-* Cambio de colores de Botones (texto, fondo, bordes y estados hover).
-* Cambio de colores de Iconos (normal, hover, SVG y fondo).
-* Cambio y adaptación del Logo: Swap de imagen alternativa para scroll, filtro inversor (blanco a negro) y relleno SVG.
-* Reducción de tamaño/padding del Header al hacer scroll (efecto shrink header).
-* Botón de Vista Previa en tiempo real dentro del editor de Elementor.
-* Cero dependencias pesadas, transiciones CSS aceleradas por GPU a 60fps y sin recargas.
+* Sticky Header Background Color with Blur (Glassmorphism) and Box Shadow support.
+* Navigation Menu colors (Normal, Hover, Active, Submenus, and Mobile toggle).
+* Button styling on scroll (Text, Background, Borders, and Hover states).
+* Icon styling on scroll (Normal, Hover, and SVGs).
+* Logo adaptations: Image swap for scroll, color inversion filter, and SVG fill.
+* Hide on scroll down / reveal on scroll up.
+* Zero layout shift (CLS = 0) via automatic layout spacer.
+* Start offset threshold and responsive device toggles.
+* Real-time preview toggle inside Elementor Editor.
+* Zero external bloat, pure vanilla JavaScript, and 60fps GPU-accelerated CSS transitions.

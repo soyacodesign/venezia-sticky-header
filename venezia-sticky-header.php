@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Venezia — Sticky Header Effects for Elementor
  * Plugin URI: https://acodesign.dev/
- * Description: Controla y personaliza colores de fondo, menú, botones, iconos y logo al hacer scroll en cabeceras fijas directamente desde el panel Avanzado del contenedor de Elementor.
+ * Description: Customize background colors, navigation menus, buttons, icons, and logo transitions on scroll for sticky headers directly from Elementor.
  * Version: 0.0.1
  * Author: ACO Dev
  * Author URI: https://acodesign.dev/
@@ -22,6 +22,18 @@ define( 'VENEZIA_VERSION', '0.0.1' );
 define( 'VENEZIA_FILE', __FILE__ );
 define( 'VENEZIA_PATH', plugin_dir_path( __FILE__ ) );
 define( 'VENEZIA_URL', plugin_dir_url( __FILE__ ) );
+
+/**
+ * Load plugin textdomain for translations.
+ */
+function venezia_sticky_header_load_textdomain() {
+	load_plugin_textdomain(
+		'venezia-sticky-header',
+		false,
+		dirname( plugin_basename( __FILE__ ) ) . '/languages/'
+	);
+}
+add_action( 'init', 'venezia_sticky_header_load_textdomain' );
 
 /**
  * Bootstrap Venezia after Elementor is loaded.
@@ -46,7 +58,7 @@ function venezia_elementor_missing_notice() {
 
 	$message = sprintf(
 		/* translators: 1: Plugin name, 2: Elementor link */
-		esc_html__( '"%1$s" requiere que %2$s esté instalado y activo.', 'venezia-sticky-header' ),
+		esc_html__( '"%1$s" requires %2$s to be installed and active.', 'venezia-sticky-header' ),
 		'<strong>Venezia — Sticky Header Effects for Elementor</strong>',
 		'<strong>Elementor</strong>'
 	);

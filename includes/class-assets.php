@@ -60,7 +60,7 @@ class Assets {
 		wp_enqueue_script(
 			'venezia-sticky-header-frontend',
 			VENEZIA_URL . 'assets/js/frontend.js',
-			[ 'jquery' ],
+			[],
 			VENEZIA_VERSION,
 			true
 		);

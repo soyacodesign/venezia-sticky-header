@@ -91,8 +91,8 @@ msgid "Transparent Header (Hero Overlay)"
 msgstr "Cabecera Transparente (Superpuesta al Hero)"
 
 #: includes/class-elementor-controls.php:101
-msgid "Overlays header on top of the hero banner with a transparent background until scroll."
-msgstr "Superpone la cabecera sobre el banner hero con fondo transparente hasta hacer scroll."
+msgid "Overlays header on top of the hero banner with a transparent background until scroll. Recommended for top-level headers without elements above."
+msgstr "Superpone la cabecera sobre el banner hero con fondo transparente hasta hacer scroll. Recomendado para cabeceras principales sin elementos encima."
 
 #: includes/class-elementor-controls.php:95
 msgid "Hide on Scroll Down"

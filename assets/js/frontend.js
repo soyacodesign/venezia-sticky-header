@@ -230,7 +230,7 @@
 			var offset = parseInt(header.getAttribute('data-venezia-offset'), 10) || 50;
 			var startOffset = parseInt(header.getAttribute('data-venezia-start-offset'), 10) || 0;
 			var altLogoUrl = header.getAttribute('data-venezia-logo-alt');
-			var isMakeSticky = header.getAttribute('data-venezia-make-sticky') === 'yes' || header.classList.contains('venezia-is-sticky');
+			var isMakeSticky = header.getAttribute('data-venezia-make-sticky') === 'yes';
 			var isHideOnScroll = header.getAttribute('data-venezia-hide-scroll') === 'yes';
 
 			var logoImg = null;

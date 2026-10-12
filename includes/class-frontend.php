@@ -34,7 +34,6 @@ class Frontend {
 
 		// Sticky standalone mode (fijar cabecera).
 		if ( ! empty( $settings['venezia_make_sticky'] ) && 'yes' === $settings['venezia_make_sticky'] ) {
-			$element->add_render_attribute( '_wrapper', 'class', 'venezia-is-sticky' );
 			$element->add_render_attribute( '_wrapper', 'data-venezia-make-sticky', 'yes' );
 		}
 

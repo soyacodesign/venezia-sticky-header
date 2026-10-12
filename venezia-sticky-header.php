@@ -24,23 +24,22 @@ define( 'VENEZIA_PATH', plugin_dir_path( __FILE__ ) );
 define( 'VENEZIA_URL', plugin_dir_url( __FILE__ ) );
 
 /**
- * Bootstrap Venezia after all plugins are loaded.
+ * Bootstrap Venezia after Elementor is loaded.
  */
 function venezia_sticky_header_init() {
-	if ( ! did_action( 'elementor/loaded' ) ) {
-		add_action( 'admin_notices', 'venezia_elementor_missing_notice' );
-		return;
-	}
-
 	require_once VENEZIA_PATH . 'includes/class-plugin.php';
 	\Venezia\Plugin::instance();
 }
-add_action( 'plugins_loaded', 'venezia_sticky_header_init' );
+add_action( 'elementor/loaded', 'venezia_sticky_header_init' );
 
 /**
- * Admin notice si Elementor no está activo.
+ * Notice if Elementor is not active.
  */
 function venezia_elementor_missing_notice() {
+	if ( did_action( 'elementor/loaded' ) ) {
+		return;
+	}
+
 	if ( ! current_user_can( 'activate_plugins' ) ) {
 		return;
 	}
@@ -54,3 +53,4 @@ function venezia_elementor_missing_notice() {
 
 	printf( '<div class="notice notice-warning is-dismissible"><p>%s</p></div>', wp_kses_post( $message ) );
 }
+add_action( 'admin_notices', 'venezia_elementor_missing_notice' );

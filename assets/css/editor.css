@@ -1,0 +1,15 @@
+/**
+ * Venezia — Sticky Header Effects for Elementor - Editor CSS
+ */
+
+.elementor-control-section_venezia_sticky_header {
+	border-left: 3px solid #71d7f7;
+}
+
+.elementor-control-venezia_preview_sticky {
+	background: rgba(113, 215, 247, 0.08);
+	padding: 10px 15px;
+	border-radius: 4px;
+	margin: 10px 0;
+	border: 1px dashed rgba(113, 215, 247, 0.4);
+}

@@ -10,7 +10,18 @@
 	var lastScrollY = window.pageYOffset || document.documentElement.scrollTop || 0;
 
 	/**
-	 * Creates or updates spacer element to avoid layout jump (CLS = 0).
+	 * Computes total reserved block size for the header.
+	 */
+	function getReservedHeight(header) {
+		var rect = header.getBoundingClientRect();
+		var style = window.getComputedStyle(header);
+		var marginTop = parseFloat(style.marginTop) || 0;
+		var marginBottom = parseFloat(style.marginBottom) || 0;
+		return rect.height + marginTop + marginBottom;
+	}
+
+	/**
+	 * Creates or updates spacer element or fallback compensation to avoid layout jump (CLS = 0).
 	 */
 	function ensureSpacer(entry) {
 		var header = entry.header;
@@ -19,39 +30,52 @@
 			return;
 		}
 
-		// Guard: If parent is flex/grid, adding a sibling spacer could corrupt layout
-		var parentDisplay = window.getComputedStyle(parent).display;
-		if (parentDisplay.indexOf('flex') !== -1 || parentDisplay.indexOf('grid') !== -1) {
-			return;
-		}
+		var parentStyle = window.getComputedStyle(parent);
+		var parentDisplay = parentStyle.display || '';
+		var flexDirection = parentStyle.flexDirection || '';
 
-		if (!entry.spacer) {
-			var spacer = document.createElement('div');
-			spacer.className = 'venezia-sticky-spacer';
-			header.parentNode.insertBefore(spacer, header.nextSibling);
-			entry.spacer = spacer;
+		var isBlockLayout = (parentDisplay === 'block' || parentDisplay === 'flow-root' || parentDisplay === 'list-item');
+		var isFlexColumn = (parentDisplay.indexOf('flex') !== -1 && flexDirection.indexOf('column') === 0);
 
-			if (window.ResizeObserver) {
-				var ro = new ResizeObserver(function() {
-					updateSpacerHeight(entry);
-				});
-				ro.observe(header);
-				entry.resizeObserver = ro;
+		if (isBlockLayout || isFlexColumn) {
+			// Sibling spacer is safe
+			if (!entry.spacer) {
+				var spacer = document.createElement('div');
+				spacer.className = 'venezia-sticky-spacer';
+				header.parentNode.insertBefore(spacer, header.nextSibling);
+				entry.spacer = spacer;
+
+				if (window.ResizeObserver) {
+					var ro = new ResizeObserver(function() {
+						updateSpacerHeight(entry);
+					});
+					ro.observe(header);
+					entry.resizeObserver = ro;
+				}
+			}
+			updateSpacerHeight(entry);
+		} else {
+			// Sibling spacer would break flex-row/grid layout. Compensate next sibling or parent.
+			var nextElem = header.nextElementSibling;
+			var totalH = getReservedHeight(header);
+			if (nextElem && !nextElem.classList.contains('venezia-sticky-spacer')) {
+				entry.compensatedElement = nextElem;
+				entry.originalMarginBlockStart = nextElem.style.marginBlockStart || '';
+				nextElem.style.marginBlockStart = totalH + 'px';
+			} else {
+				entry.compensatedParent = parent;
+				entry.originalPaddingTop = parent.style.paddingTop || '';
+				var curPad = parseFloat(parentStyle.paddingTop) || 0;
+				parent.style.paddingTop = (curPad + totalH) + 'px';
 			}
 		}
-
-		updateSpacerHeight(entry);
 	}
 
 	function updateSpacerHeight(entry) {
 		if (!entry.spacer || !entry.header) {
 			return;
 		}
-		var rect = entry.header.getBoundingClientRect();
-		var style = window.getComputedStyle(entry.header);
-		var marginTop = parseFloat(style.marginTop) || 0;
-		var marginBottom = parseFloat(style.marginBottom) || 0;
-		var totalHeight = rect.height + marginTop + marginBottom;
+		var totalHeight = getReservedHeight(entry.header);
 		entry.spacer.style.height = totalHeight + 'px';
 	}
 
@@ -63,6 +87,16 @@
 		if (entry.resizeObserver) {
 			entry.resizeObserver.disconnect();
 			entry.resizeObserver = null;
+		}
+		if (entry.compensatedElement) {
+			entry.compensatedElement.style.marginBlockStart = entry.originalMarginBlockStart || '';
+			entry.compensatedElement = null;
+			entry.originalMarginBlockStart = '';
+		}
+		if (entry.compensatedParent) {
+			entry.compensatedParent.style.paddingTop = entry.originalPaddingTop || '';
+			entry.compensatedParent = null;
+			entry.originalPaddingTop = '';
 		}
 	}
 

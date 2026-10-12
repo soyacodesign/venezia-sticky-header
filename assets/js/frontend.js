@@ -249,8 +249,17 @@
 			}
 
 			var currentScrollY = window.pageYOffset || document.documentElement.scrollTop || 0;
-			var rect = header.getBoundingClientRect();
-			var initialTop = Math.round(rect.top + currentScrollY);
+			var initialTop = 0;
+
+			if (isTransparent) {
+				header.classList.remove('venezia-transparent-header');
+				initialTop = Math.round(header.getBoundingClientRect().top + currentScrollY);
+				header.classList.add('venezia-transparent-header');
+				header.style.setProperty('--venezia-transparent-top', initialTop + 'px');
+			} else {
+				var rect = header.getBoundingClientRect();
+				initialTop = Math.round(rect.top + currentScrollY);
+			}
 
 			var entry = {
 				header: header,
@@ -286,8 +295,15 @@
 			for (var i = 0; i < registeredHeaders.length; i++) {
 				var entry = registeredHeaders[i];
 				if (!entry.isStickyActive) {
-					var rect = entry.header.getBoundingClientRect();
-					entry.initialTop = Math.round(rect.top + currentScrollY);
+					if (entry.isTransparent) {
+						entry.header.classList.remove('venezia-transparent-header');
+						entry.initialTop = Math.round(entry.header.getBoundingClientRect().top + currentScrollY);
+						entry.header.classList.add('venezia-transparent-header');
+						entry.header.style.setProperty('--venezia-transparent-top', entry.initialTop + 'px');
+					} else {
+						var rect = entry.header.getBoundingClientRect();
+						entry.initialTop = Math.round(rect.top + currentScrollY);
+					}
 				} else if (entry.spacer) {
 					var spacerRect = entry.spacer.getBoundingClientRect();
 					entry.initialTop = Math.round(spacerRect.top + currentScrollY);

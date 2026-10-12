@@ -22,6 +22,17 @@ class Assets {
 	}
 
 	/**
+	 * Get cache-busted asset version based on file modification time.
+	 *
+	 * @param string $relative_path Path relative to plugin root.
+	 * @return string Version string or timestamp.
+	 */
+	private function get_asset_version( $relative_path ) {
+		$file = VENEZIA_PATH . $relative_path;
+		return file_exists( $file ) ? (string) filemtime( $file ) : VENEZIA_VERSION;
+	}
+
+	/**
 	 * Enqueue frontend CSS & JS.
 	 */
 	public function enqueue_frontend_assets() {
@@ -29,14 +40,14 @@ class Assets {
 			'venezia-sticky-header-frontend',
 			VENEZIA_URL . 'assets/css/frontend.css',
 			[],
-			VENEZIA_VERSION
+			$this->get_asset_version( 'assets/css/frontend.css' )
 		);
 
 		wp_enqueue_script(
 			'venezia-sticky-header-frontend',
 			VENEZIA_URL . 'assets/js/frontend.js',
 			[],
-			VENEZIA_VERSION,
+			$this->get_asset_version( 'assets/js/frontend.js' ),
 			true
 		);
 	}
@@ -49,7 +60,7 @@ class Assets {
 			'venezia-sticky-header-frontend',
 			VENEZIA_URL . 'assets/css/frontend.css',
 			[],
-			VENEZIA_VERSION
+			$this->get_asset_version( 'assets/css/frontend.css' )
 		);
 	}
 
@@ -61,7 +72,7 @@ class Assets {
 			'venezia-sticky-header-frontend',
 			VENEZIA_URL . 'assets/js/frontend.js',
 			[],
-			VENEZIA_VERSION,
+			$this->get_asset_version( 'assets/js/frontend.js' ),
 			true
 		);
 	}
@@ -74,7 +85,7 @@ class Assets {
 			'venezia-sticky-header-editor',
 			VENEZIA_URL . 'assets/css/editor.css',
 			[],
-			VENEZIA_VERSION
+			$this->get_asset_version( 'assets/css/editor.css' )
 		);
 	}
 
@@ -86,7 +97,7 @@ class Assets {
 			'venezia-sticky-header-editor',
 			VENEZIA_URL . 'assets/js/editor.js',
 			[ 'jquery' ],
-			VENEZIA_VERSION,
+			$this->get_asset_version( 'assets/js/editor.js' ),
 			true
 		);
 	}

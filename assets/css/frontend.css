@@ -85,7 +85,7 @@
 	.venezia-off-desktop.venezia-is-sticky {
 		position: static !important;
 	}
-	.venezia-off-desktop .venezia-sticky-spacer {
+	.venezia-off-desktop + .venezia-sticky-spacer {
 		display: none !important;
 	}
 }
@@ -94,7 +94,7 @@
 	.venezia-off-tablet.venezia-is-sticky {
 		position: static !important;
 	}
-	.venezia-off-tablet .venezia-sticky-spacer {
+	.venezia-off-tablet + .venezia-sticky-spacer {
 		display: none !important;
 	}
 }
@@ -103,7 +103,7 @@
 	.venezia-off-mobile.venezia-is-sticky {
 		position: static !important;
 	}
-	.venezia-off-mobile .venezia-sticky-spacer {
+	.venezia-off-mobile + .venezia-sticky-spacer {
 		display: none !important;
 	}
 }

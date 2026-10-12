@@ -63,6 +63,8 @@
 .venezia-sticky-header .elementor-widget-container,
 .venezia-sticky-header .elementor-nav-menu,
 .venezia-sticky-header .elementor-item,
+.venezia-sticky-header .elementor-item:before,
+.venezia-sticky-header .elementor-item:after,
 .venezia-sticky-header .elementor-sub-item,
 .venezia-sticky-header .elementor-button,
 .venezia-sticky-header .elementor-widget-icon .elementor-icon,

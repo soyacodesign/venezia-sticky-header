@@ -98,9 +98,10 @@ class Elementor_Controls {
 				'label_off'    => esc_html__( 'No', 'venezia-sticky-header' ),
 				'return_value' => 'yes',
 				'default'      => '',
-				'description'  => esc_html__( 'Overlays header on top of the hero banner with a transparent background until scroll.', 'venezia-sticky-header' ),
+				'description'  => esc_html__( 'Overlays header on top of the hero banner with a transparent background until scroll. Recommended for top-level headers without elements above.', 'venezia-sticky-header' ),
 				'condition'    => [
 					'venezia_enable_sticky_effects' => 'yes',
+					'venezia_make_sticky'           => 'yes',
 				],
 			]
 		);

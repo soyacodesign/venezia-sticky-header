@@ -20,6 +20,7 @@ Venezia is a lightweight, high-performance plugin for Elementor that adds native
 * Icon styling on scroll (Normal, Hover, and SVGs).
 * Logo adaptations: Image swap for scroll, color inversion filter, and SVG fill.
 * Hide on scroll down / reveal on scroll up.
+* Transparent Header (Hero Overlay) support.
 * Zero layout shift (CLS = 0) via automatic layout spacer.
 * Start offset threshold and responsive device toggles.
 * Real-time preview toggle inside Elementor Editor.
@@ -47,7 +48,7 @@ When your sticky header transitions to a fixed position, Venezia dynamically man
 == Changelog ==
 
 = 0.0.1 =
-* Initial release with 60fps GPU animations, layout spacer, responsive toggles, and live editor preview.
+* Initial release with 60fps GPU animations, layout spacer, transparent hero overlay, responsive toggles, and live editor preview.
 
 == Upgrade Notice ==
 

@@ -151,7 +151,7 @@
 		// 1. Sticky position & spacer (F3 start offset & T1.2 CLS)
 		if (isMakeSticky) {
 			var triggerPoint = entry.initialTop + startOffset;
-			var shouldBeSticky = currentScrollY >= triggerPoint;
+			var shouldBeSticky = currentScrollY > triggerPoint;
 			if (shouldBeSticky !== entry.isStickyActive) {
 				entry.isStickyActive = shouldBeSticky;
 				if (shouldBeSticky) {

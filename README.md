@@ -57,6 +57,13 @@ Customize background colors, blur effects (glassmorphism), navigation menus, poi
 
 ---
 
+## Distribution
+
+This repository is maintained for development, testing, and automated build releases. Official public distribution is planned via the WordPress.org Plugin Directory.
+
+---
+
 ## License
 
 This plugin is licensed under the [GNU General Public License v2.0 or later](LICENSE).
+

@@ -1,0 +1,44 @@
+name: Auto Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Build Plugin ZIP
+        run: |
+          mkdir -p /tmp/venezia-sticky-header
+          rsync -a --exclude-from='.distignore' ./ /tmp/venezia-sticky-header/
+          cd /tmp
+          zip -r venezia-sticky-header.zip venezia-sticky-header
+          mv venezia-sticky-header.zip ${{ github.workspace }}/
+
+      - name: Generate Release Notes
+        run: |
+          PREVIOUS_TAG=$(git describe --tags --abbrev=0 HEAD~1 2>/dev/null || echo "")
+          if [ -z "$PREVIOUS_TAG" ]; then
+            git log --no-merges --pretty=format:"* %s" | grep -vEi "^\* (chore|docs|test|ci):" > release_notes.md || true
+          else
+            git log ${PREVIOUS_TAG}..HEAD --no-merges --pretty=format:"* %s" | grep -vEi "^\* (chore|docs|test|ci):" > release_notes.md || true
+          fi
+
+      - name: Create Release
+        uses: softprops/action-gh-release@v2
+        with:
+          name: Release ${{ github.ref_name }}
+          body_path: release_notes.md
+          generate_release_notes: false
+          draft: false
+          prerelease: false
+          files: venezia-sticky-header.zip

@@ -4,7 +4,7 @@ Tags: elementor, sticky header, header scroll, logo switcher, header colors
 Requires at least: 5.8
 Tested up to: 6.8
 Requires PHP: 7.4
-Stable tag: 0.0.1
+Stable tag: 0.0.2
 License: GPLv2 or later
 Donate link: https://acodesign.dev/
 
@@ -47,10 +47,17 @@ When your sticky header transitions to a fixed position, Venezia dynamically man
 
 == Changelog ==
 
+= 0.0.2 =
+* Fix: Remove will-change: transform to prevent containing block trap on position: fixed child drawers (WooCommerce Menu Cart, Off-Canvas).
+* Fix: Respect Elementor container z-index with var(--z-index, 9999).
+
 = 0.0.1 =
 * Initial release with 60fps GPU animations, layout spacer, transparent hero overlay, responsive toggles, and live editor preview.
 
 == Upgrade Notice ==
+
+= 0.0.2 =
+Fixes drawer and modal viewport entrapment for WooCommerce Menu Cart and Off-Canvas widgets.
 
 = 0.0.1 =
 Initial release.

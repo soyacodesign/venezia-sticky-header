@@ -9,7 +9,7 @@
 	left: 0 !important;
 	right: 0 !important;
 	width: 100% !important;
-	z-index: 999 !important;
+	z-index: var(--z-index, 9999) !important;
 }
 
 /* Modo transparente encima del banner hero */
@@ -19,7 +19,7 @@
 	left: 0 !important;
 	right: 0 !important;
 	width: 100% !important;
-	z-index: 998 !important;
+	z-index: var(--z-index, 9998) !important;
 }
 
 .venezia-transparent-header:not(.venezia-header-scrolled) {
@@ -45,12 +45,6 @@
 	.admin-bar .venezia-is-sticky {
 		top: 46px !important;
 	}
-}
-
-/* will-change activo solo durante scroll/fijación */
-.venezia-sticky-header.venezia-is-sticky,
-.venezia-sticky-header.venezia-header-scrolled {
-	will-change: transform;
 }
 
 /* Ocultar al bajar / Mostrar al subir (F1) */

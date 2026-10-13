@@ -5,6 +5,7 @@ docs/
 bin/
 scratch/
 AGENTS.md
+README.md
 *.log
 .distignore
 .gitignore

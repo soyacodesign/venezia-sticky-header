@@ -101,6 +101,43 @@
 	}
 
 	/**
+	 * Find the header logo element using strict priority order.
+	 * Avoids matching images nested inside menus, mega menus, or cart widgets.
+	 */
+	function getLogoImg(scope) {
+		if (!scope) {
+			return null;
+		}
+
+		// 1. Dedicated Elementor site logo widget
+		var logo = scope.querySelector('.elementor-widget-theme-site-logo img');
+		if (logo) {
+			return logo;
+		}
+
+		// 2. Standard WordPress custom logo links or classes
+		logo = scope.querySelector('a.custom-logo-link img, img.custom-logo');
+		if (logo) {
+			return logo;
+		}
+
+		// 3. Fallback: general image widget, excluding any image inside menus or carts
+		var candidates = scope.querySelectorAll('.elementor-widget-image img');
+		for (var i = 0; i < candidates.length; i++) {
+			var img = candidates[i];
+			if (typeof img.closest === 'function') {
+				if (!img.closest('.e-n-menu, .elementor-widget-n-menu, .elementor-nav-menu, .elementor-nav-menu--dropdown, .elementor-menu-cart, .e-off-canvas')) {
+					return img;
+				}
+			} else {
+				return img;
+			}
+		}
+
+		return null;
+	}
+
+	/**
 	 * Toggle logo swap smoothly with data attributes.
 	 */
 	function setLogoState(entry, isScrolled) {
@@ -241,7 +278,7 @@
 
 			var logoImg = null;
 			if (altLogoUrl) {
-				logoImg = header.querySelector('.elementor-widget-theme-site-logo img, .elementor-widget-image img, a.custom-logo-link img');
+				logoImg = getLogoImg(header);
 				if (logoImg) {
 					var preload = new Image();
 					preload.src = altLogoUrl;
@@ -316,11 +353,12 @@
 	 * Public API for Elementor Editor Preview (T3.4).
 	 */
 	window.Venezia = window.Venezia || {};
+	window.Venezia.getLogoImg = getLogoImg;
 	window.Venezia.preview = function(headerElement, state, altLogoUrl) {
 		if (!headerElement) {
 			return;
 		}
-		var logoImg = headerElement.querySelector('.elementor-widget-theme-site-logo img, .elementor-widget-image img, a.custom-logo-link img');
+		var logoImg = getLogoImg(headerElement);
 		var fakeEntry = {
 			header: headerElement,
 			logoImg: logoImg,

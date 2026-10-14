@@ -521,7 +521,8 @@ class Elementor_Controls {
 				'label'     => esc_html__( 'Menu Link Color', 'venezia-sticky-header' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
-					'{{WRAPPER}}.venezia-header-scrolled .elementor-nav-menu .elementor-item, {{WRAPPER}}.venezia-header-scrolled .elementor-nav-menu--main a, {{WRAPPER}}.venezia-header-scrolled .e-n-menu .e-n-menu-item-title' => 'color: {{VALUE}} !important;',
+					'{{WRAPPER}}.venezia-header-scrolled .elementor-nav-menu .elementor-item, {{WRAPPER}}.venezia-header-scrolled .elementor-nav-menu--main a, {{WRAPPER}}.venezia-header-scrolled .e-n-menu .e-n-menu-title-text' => 'color: {{VALUE}} !important;',
+					'{{WRAPPER}}.venezia-header-scrolled .elementor-widget-n-menu' => '--n-menu-title-color-normal: {{VALUE}} !important; --n-menu-dropdown-indicator-color-normal: {{VALUE}} !important; --n-menu-icon-color: {{VALUE}} !important;',
 				],
 				'condition' => [
 					'venezia_enable_sticky_effects' => 'yes',
@@ -536,7 +537,8 @@ class Elementor_Controls {
 				'label'     => esc_html__( 'Menu Link Hover Color', 'venezia-sticky-header' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
-					'{{WRAPPER}}.venezia-header-scrolled .elementor-nav-menu .elementor-item:hover, {{WRAPPER}}.venezia-header-scrolled .elementor-nav-menu--main a:hover, {{WRAPPER}}.venezia-header-scrolled .e-n-menu .e-n-menu-item-title:hover' => 'color: {{VALUE}} !important;',
+					'{{WRAPPER}}.venezia-header-scrolled .elementor-nav-menu .elementor-item:hover, {{WRAPPER}}.venezia-header-scrolled .elementor-nav-menu--main a:hover, {{WRAPPER}}.venezia-header-scrolled .e-n-menu .e-n-menu-title:hover .e-n-menu-title-text' => 'color: {{VALUE}} !important;',
+					'{{WRAPPER}}.venezia-header-scrolled .elementor-widget-n-menu' => '--n-menu-title-color-hover: {{VALUE}} !important; --n-menu-dropdown-indicator-color-hover: {{VALUE}} !important; --n-menu-icon-color-hover: {{VALUE}} !important;',
 				],
 				'condition' => [
 					'venezia_enable_sticky_effects' => 'yes',
@@ -551,7 +553,8 @@ class Elementor_Controls {
 				'label'     => esc_html__( 'Active Menu Link Color', 'venezia-sticky-header' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
-					'{{WRAPPER}}.venezia-header-scrolled .elementor-nav-menu .elementor-item.elementor-item-active, {{WRAPPER}}.venezia-header-scrolled .e-n-menu .e-n-menu-item.e-active .e-n-menu-item-title' => 'color: {{VALUE}} !important;',
+					'{{WRAPPER}}.venezia-header-scrolled .elementor-nav-menu .elementor-item.elementor-item-active, {{WRAPPER}}.venezia-header-scrolled .e-n-menu .e-n-menu-item.e-active .e-n-menu-title-text' => 'color: {{VALUE}} !important;',
+					'{{WRAPPER}}.venezia-header-scrolled .elementor-widget-n-menu' => '--n-menu-title-color-active: {{VALUE}} !important; --n-menu-dropdown-indicator-color-active: {{VALUE}} !important; --n-menu-icon-color-active: {{VALUE}} !important;',
 				],
 				'condition' => [
 					'venezia_enable_sticky_effects' => 'yes',

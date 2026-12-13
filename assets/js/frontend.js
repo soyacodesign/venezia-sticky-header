@@ -9,6 +9,35 @@
 	var ticking = false;
 	var lastScrollY = window.pageYOffset || document.documentElement.scrollTop || 0;
 
+	// Must stay in sync with the device media queries in frontend.css.
+	var MQ_DESKTOP = window.matchMedia ? window.matchMedia('(min-width: 1025px)') : null;
+	var MQ_TABLET = window.matchMedia ? window.matchMedia('(min-width: 768px) and (max-width: 1024px)') : null;
+	var MQ_MOBILE = window.matchMedia ? window.matchMedia('(max-width: 767px)') : null;
+
+	/**
+	 * Resolves the active Elementor breakpoint (desktop, tablet or mobile).
+	 */
+	function getViewportDevice() {
+		if (MQ_DESKTOP && MQ_DESKTOP.matches) {
+			return 'desktop';
+		}
+		if (MQ_TABLET && MQ_TABLET.matches) {
+			return 'tablet';
+		}
+		if (MQ_MOBILE && MQ_MOBILE.matches) {
+			return 'mobile';
+		}
+
+		var width = window.innerWidth || document.documentElement.clientWidth || 0;
+		if (width >= 1025) {
+			return 'desktop';
+		}
+		if (width >= 768) {
+			return 'tablet';
+		}
+		return 'mobile';
+	}
+
 	/**
 	 * Computes total reserved block size for the header.
 	 */
@@ -22,6 +51,10 @@
 
 	/**
 	 * Creates or updates spacer element or fallback compensation to avoid layout jump (CLS = 0).
+	 *
+	 * Order is read-then-write on purpose: every measurement happens before the
+	 * first DOM mutation. The reserved height is always the natural in-flow height,
+	 * never the scrolled (shrunk) height, otherwise the page content shifts.
 	 */
 	function ensureSpacer(entry) {
 		var header = entry.header;
@@ -33,12 +66,21 @@
 		var parentStyle = window.getComputedStyle(parent);
 		var parentDisplay = parentStyle.display || '';
 		var flexDirection = parentStyle.flexDirection || '';
+		var parentPaddingTop = parseFloat(parentStyle.paddingTop) || 0;
 
 		var isBlockLayout = (parentDisplay === 'block' || parentDisplay === 'flow-root' || parentDisplay === 'list-item');
 		var isFlexColumn = (parentDisplay.indexOf('flex') !== -1 && flexDirection.indexOf('column') === 0);
 
+		var isStuck = header.classList.contains('venezia-is-sticky');
+		var isShrunk = header.classList.contains('venezia-header-scrolled');
+
+		// While stuck or shrunk the live height is polluted: reuse the cached
+		// natural height. In normal flow it is safe (and more accurate) to measure.
+		var height = (isStuck || isShrunk) ? (entry.naturalHeight || getReservedHeight(header)) : getReservedHeight(header);
+		entry.naturalHeight = height;
+
 		if (isBlockLayout || isFlexColumn) {
-			// Sibling spacer is safe
+			// Sibling spacer is safe.
 			if (!entry.spacer) {
 				var spacer = document.createElement('div');
 				spacer.className = 'venezia-sticky-spacer';
@@ -47,36 +89,94 @@
 
 				if (window.ResizeObserver) {
 					var ro = new ResizeObserver(function() {
-						updateSpacerHeight(entry);
+						onHeaderResize(entry);
 					});
 					ro.observe(header);
 					entry.resizeObserver = ro;
 				}
 			}
-			updateSpacerHeight(entry);
-		} else {
-			// Sibling spacer would break flex-row/grid layout. Compensate next sibling or parent.
-			var nextElem = header.nextElementSibling;
-			var totalH = getReservedHeight(header);
-			if (nextElem && !nextElem.classList.contains('venezia-sticky-spacer')) {
+			entry.spacer.style.height = height + 'px';
+			return;
+		}
+
+		// Sibling spacer would break flex-row/grid layout. Compensate next sibling or parent.
+		var nextElem = header.nextElementSibling;
+		if (nextElem && !nextElem.classList.contains('venezia-sticky-spacer')) {
+			if (entry.compensatedElement !== nextElem) {
 				entry.compensatedElement = nextElem;
 				entry.originalMarginBlockStart = nextElem.style.marginBlockStart || '';
-				nextElem.style.marginBlockStart = totalH + 'px';
-			} else {
-				entry.compensatedParent = parent;
-				entry.originalPaddingTop = parent.style.paddingTop || '';
-				var curPad = parseFloat(parentStyle.paddingTop) || 0;
-				parent.style.paddingTop = (curPad + totalH) + 'px';
 			}
+			nextElem.style.marginBlockStart = height + 'px';
+			return;
+		}
+
+		if (entry.compensatedParent !== parent) {
+			entry.compensatedParent = parent;
+			entry.originalPaddingTop = parent.style.paddingTop || '';
+			entry.originalPaddingTopBase = parentPaddingTop;
+		}
+		parent.style.paddingTop = (entry.originalPaddingTopBase + height) + 'px';
+	}
+
+	/**
+	 * ResizeObserver callback. Never follows the scrolled (shrunk) height: the
+	 * spacer only reserves the natural in-flow height.
+	 */
+	function onHeaderResize(entry) {
+		if (entry.isStickyActive || entry.isScrolled) {
+			return;
+		}
+
+		var height = getReservedHeight(entry.header);
+		if (!height) {
+			return;
+		}
+
+		entry.naturalHeight = height;
+		if (entry.spacer) {
+			entry.spacer.style.height = height + 'px';
 		}
 	}
 
-	function updateSpacerHeight(entry) {
-		if (!entry.spacer || !entry.header) {
-			return;
+	/**
+	 * Re-measures the natural height, stripping temporary state classes while
+	 * measuring. Only used on init and resize, never inside the scroll loop.
+	 */
+	function refreshNaturalHeight(entry) {
+		var header = entry.header;
+		var scrollY = window.pageYOffset || document.documentElement.scrollTop || 0;
+		var hadSticky = header.classList.contains('venezia-is-sticky');
+		var hadScrolled = header.classList.contains('venezia-header-scrolled');
+		var hadHidden = header.classList.contains('venezia-header-hidden');
+		var hadTransparent = header.classList.contains('venezia-transparent-header');
+
+		header.classList.remove('venezia-is-sticky');
+		header.classList.remove('venezia-header-scrolled');
+		header.classList.remove('venezia-header-hidden');
+		header.classList.remove('venezia-transparent-header');
+
+		entry.naturalHeight = getReservedHeight(header);
+
+		if (hadTransparent) {
+			header.classList.add('venezia-transparent-header');
 		}
-		var totalHeight = getReservedHeight(entry.header);
-		entry.spacer.style.height = totalHeight + 'px';
+		if (hadSticky) {
+			header.classList.add('venezia-is-sticky');
+		}
+		if (hadScrolled) {
+			header.classList.add('venezia-header-scrolled');
+		}
+		if (hadHidden) {
+			header.classList.add('venezia-header-hidden');
+		}
+
+		// Undo any scroll anchoring shift caused by removing the fixed state.
+		var shiftedY = window.pageYOffset || document.documentElement.scrollTop || 0;
+		if (Math.abs(shiftedY - scrollY) > 1) {
+			window.scrollTo(0, scrollY);
+		}
+
+		return entry.naturalHeight;
 	}
 
 	function removeSpacer(entry) {
@@ -97,6 +197,7 @@
 			entry.compensatedParent.style.paddingTop = entry.originalPaddingTop || '';
 			entry.compensatedParent = null;
 			entry.originalPaddingTop = '';
+			entry.originalPaddingTopBase = 0;
 		}
 	}
 
@@ -178,30 +279,41 @@
 	/**
 	 * Update single header on scroll.
 	 */
-	function evaluateHeader(entry, currentScrollY, scrollDiff) {
+	function evaluateHeader(entry, currentScrollY, scrollDiff, viewportDevice) {
 		var header = entry.header;
 		var offset = entry.offset;
 		var startOffset = entry.startOffset;
 		var isMakeSticky = entry.isMakeSticky;
 		var isHideOnScroll = entry.isHideOnScroll;
+		var isDisabled = header.classList.contains('venezia-off-' + viewportDevice);
 
 		// 1. Sticky position & spacer (F3 start offset & T1.2 CLS)
-		if (isMakeSticky) {
+		if (isMakeSticky && !isDisabled) {
 			var triggerPoint = entry.initialTop + startOffset;
 			var shouldBeSticky = currentScrollY > triggerPoint;
 			if (shouldBeSticky !== entry.isStickyActive) {
 				entry.isStickyActive = shouldBeSticky;
 				if (shouldBeSticky) {
-					header.classList.add('venezia-is-sticky');
+					// Compensate while the header is still in flow (read -> write).
 					if (!entry.isTransparent) {
 						ensureSpacer(entry);
 					}
+					header.classList.add('venezia-is-sticky');
 				} else {
 					header.classList.remove('venezia-is-sticky');
+					header.classList.remove('venezia-header-hidden');
 					if (!entry.isTransparent) {
 						removeSpacer(entry);
 					}
 				}
+			}
+		} else if (entry.isStickyActive || header.classList.contains('venezia-is-sticky')) {
+			// Sticky disabled for this viewport: drop positioning and inline compensation.
+			entry.isStickyActive = false;
+			header.classList.remove('venezia-is-sticky');
+			header.classList.remove('venezia-header-hidden');
+			if (!entry.isTransparent) {
+				removeSpacer(entry);
 			}
 		}
 
@@ -238,9 +350,10 @@
 	function onScrollFrame() {
 		var currentScrollY = window.pageYOffset || document.documentElement.scrollTop || 0;
 		var scrollDiff = currentScrollY - lastScrollY;
+		var viewportDevice = getViewportDevice();
 
 		for (var i = 0; i < registeredHeaders.length; i++) {
-			evaluateHeader(registeredHeaders[i], currentScrollY, scrollDiff);
+			evaluateHeader(registeredHeaders[i], currentScrollY, scrollDiff, viewportDevice);
 		}
 
 		lastScrollY = currentScrollY;
@@ -287,15 +400,18 @@
 
 			var currentScrollY = window.pageYOffset || document.documentElement.scrollTop || 0;
 			var initialTop = 0;
+			var naturalHeight = 0;
 
 			if (isTransparent) {
 				header.classList.remove('venezia-transparent-header');
 				initialTop = Math.round(header.getBoundingClientRect().top + currentScrollY);
+				naturalHeight = getReservedHeight(header);
 				header.classList.add('venezia-transparent-header');
 				header.style.setProperty('--venezia-transparent-top', initialTop + 'px');
 			} else {
 				var rect = header.getBoundingClientRect();
 				initialTop = Math.round(rect.top + currentScrollY);
+				naturalHeight = getReservedHeight(header);
 			}
 
 			var entry = {
@@ -303,6 +419,7 @@
 				offset: offset,
 				startOffset: startOffset,
 				initialTop: initialTop,
+				naturalHeight: naturalHeight,
 				isMakeSticky: isMakeSticky,
 				isHideOnScroll: isHideOnScroll,
 				isTransparent: isTransparent,
@@ -310,12 +427,17 @@
 				logoImg: logoImg,
 				spacer: null,
 				resizeObserver: null,
+				compensatedElement: null,
+				compensatedParent: null,
+				originalMarginBlockStart: '',
+				originalPaddingTop: '',
+				originalPaddingTopBase: 0,
 				isStickyActive: false,
 				isScrolled: false
 			};
 
 			registeredHeaders.push(entry);
-			evaluateHeader(entry, currentScrollY, 0);
+			evaluateHeader(entry, currentScrollY, 0, getViewportDevice());
 		});
 	}
 
@@ -329,8 +451,12 @@
 		}
 		resizeTimeout = setTimeout(function() {
 			var currentScrollY = window.pageYOffset || document.documentElement.scrollTop || 0;
+			var viewportDevice = getViewportDevice();
 			for (var i = 0; i < registeredHeaders.length; i++) {
 				var entry = registeredHeaders[i];
+
+				refreshNaturalHeight(entry);
+
 				if (!entry.isStickyActive) {
 					if (entry.isTransparent) {
 						entry.header.classList.remove('venezia-transparent-header');
@@ -344,6 +470,14 @@
 				} else if (entry.spacer) {
 					var spacerRect = entry.spacer.getBoundingClientRect();
 					entry.initialTop = Math.round(spacerRect.top + currentScrollY);
+				}
+
+				// Re-evaluate device state immediately (no need to wait for scroll).
+				evaluateHeader(entry, currentScrollY, 0, viewportDevice);
+
+				// Refresh spacer/compensation with the new natural height.
+				if (entry.isStickyActive && !entry.isTransparent) {
+					ensureSpacer(entry);
 				}
 			}
 		}, 150);

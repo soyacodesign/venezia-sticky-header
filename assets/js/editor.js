@@ -9,32 +9,36 @@
 			return;
 		}
 
-		// Escuchar cambios de controles en el panel de Elementor
+		// Listen for control changes in the Elementor panel.
 		elementor.channels.editor.on('change', function(view) {
-			var changedElement = view.container;
+			var changedElement = view && view.container;
 			if (!changedElement) {
 				return;
 			}
 
-			var settings = changedElement.settings.attributes;
-			var previewIframe = elementor.$previewContents;
-			if (!previewIframe || !previewIframe.length) {
+			var settingsModel = changedElement.settings;
+			var settings = (settingsModel && settingsModel.attributes) ? settingsModel.attributes : {};
+
+			var previewContents = elementor.$previewContents;
+			if (!previewContents || !previewContents.length) {
 				return;
 			}
 
 			var elementId = changedElement.id;
-			var $target = previewIframe.find('.elementor-element-' + elementId);
+			var $target = previewContents.find('.elementor-element-' + elementId);
 			if (!$target.length) {
 				return;
 			}
 
 			var headerEl = $target[0];
-			var iframeWin = previewIframe[0].contentWindow || window;
+
+			// $previewContents[0] is the preview Document, so defaultView is its window.
+			var iframeWin = previewContents[0].defaultView || window;
 			var altLogoUrl = (settings.venezia_logo_change_image === 'yes' && settings.venezia_logo_scroll_image && settings.venezia_logo_scroll_image.url) ? settings.venezia_logo_scroll_image.url : '';
 
 			var isPreviewOn = settings.venezia_enable_sticky_effects === 'yes' && settings.venezia_preview_sticky === 'yes';
 
-			// Delegar vista previa limpia a la API pública de frontend si está disponible (T3.4)
+			// Delegate to the frontend public API when available (T3.4).
 			if (iframeWin.Venezia && typeof iframeWin.Venezia.preview === 'function') {
 				iframeWin.Venezia.preview(headerEl, isPreviewOn, altLogoUrl);
 			} else {

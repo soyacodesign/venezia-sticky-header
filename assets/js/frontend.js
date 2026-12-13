@@ -39,6 +39,20 @@
 	}
 
 	/**
+	 * Parses an integer data attribute, falling back only when it is missing or
+	 * invalid. `0` is a valid value and must never be replaced by the default.
+	 */
+	function getIntAttribute(element, name, fallback) {
+		var raw = element.getAttribute(name);
+		if (raw === null || raw === '') {
+			return fallback;
+		}
+
+		var value = parseInt(raw, 10);
+		return isNaN(value) ? fallback : value;
+	}
+
+	/**
 	 * Computes total reserved block size for the header.
 	 */
 	function getReservedHeight(header) {
@@ -242,11 +256,22 @@
 	 * Toggle logo swap smoothly with data attributes.
 	 */
 	function setLogoState(entry, isScrolled) {
-		if (!entry.logoImg || !entry.altLogoUrl) {
+		// Cancel any pending swap so rapid threshold crossings cannot leave the
+		// alternate logo behind (e.g. at scrollY = 0).
+		if (entry.logoTimer) {
+			clearTimeout(entry.logoTimer);
+			entry.logoTimer = null;
+		}
+
+		if (!entry.logoImg) {
 			return;
 		}
 
 		if (isScrolled) {
+			if (!entry.altLogoUrl) {
+				return;
+			}
+
 			if (!entry.logoImg.getAttribute('data-venezia-orig-src')) {
 				entry.logoImg.setAttribute('data-venezia-orig-src', entry.logoImg.currentSrc || entry.logoImg.src);
 				var srcset = entry.logoImg.getAttribute('srcset');
@@ -255,7 +280,8 @@
 				}
 			}
 			entry.logoImg.style.opacity = '0.3';
-			setTimeout(function() {
+			entry.logoTimer = setTimeout(function() {
+				entry.logoTimer = null;
 				entry.logoImg.src = entry.altLogoUrl;
 				entry.logoImg.removeAttribute('srcset');
 				entry.logoImg.style.opacity = '1';
@@ -265,7 +291,8 @@
 			var origSrcset = entry.logoImg.getAttribute('data-venezia-orig-srcset');
 			if (origSrc) {
 				entry.logoImg.style.opacity = '0.3';
-				setTimeout(function() {
+				entry.logoTimer = setTimeout(function() {
+					entry.logoTimer = null;
 					entry.logoImg.src = origSrc;
 					if (origSrcset) {
 						entry.logoImg.setAttribute('srcset', origSrcset);
@@ -382,8 +409,8 @@
 			}
 			header._veneziaRegistered = true;
 
-			var offset = parseInt(header.getAttribute('data-venezia-offset'), 10) || 50;
-			var startOffset = parseInt(header.getAttribute('data-venezia-start-offset'), 10) || 0;
+			var offset = getIntAttribute(header, 'data-venezia-offset', 50);
+			var startOffset = getIntAttribute(header, 'data-venezia-start-offset', 0);
 			var altLogoUrl = header.getAttribute('data-venezia-logo-alt');
 			var isMakeSticky = header.getAttribute('data-venezia-make-sticky') === 'yes';
 			var isHideOnScroll = header.getAttribute('data-venezia-hide-scroll') === 'yes';
@@ -425,6 +452,7 @@
 				isTransparent: isTransparent,
 				altLogoUrl: altLogoUrl,
 				logoImg: logoImg,
+				logoTimer: null,
 				spacer: null,
 				resizeObserver: null,
 				compensatedElement: null,
@@ -492,18 +520,26 @@
 		if (!headerElement) {
 			return;
 		}
-		var logoImg = getLogoImg(headerElement);
-		var fakeEntry = {
-			header: headerElement,
-			logoImg: logoImg,
-			altLogoUrl: altLogoUrl
-		};
+
+		// Reuse a stable entry so pending logo timers are cancelled between rapid
+		// control changes in the editor.
+		var fakeEntry = headerElement._veneziaPreviewEntry;
+		if (!fakeEntry) {
+			fakeEntry = {
+				header: headerElement,
+				logoImg: null,
+				altLogoUrl: '',
+				logoTimer: null
+			};
+			headerElement._veneziaPreviewEntry = fakeEntry;
+		}
+
+		fakeEntry.logoImg = getLogoImg(headerElement);
+		fakeEntry.altLogoUrl = altLogoUrl || '';
 
 		if (state) {
 			headerElement.classList.add('venezia-header-scrolled');
-			if (altLogoUrl) {
-				setLogoState(fakeEntry, true);
-			}
+			setLogoState(fakeEntry, true);
 		} else {
 			headerElement.classList.remove('venezia-header-scrolled');
 			headerElement.classList.remove('venezia-header-hidden');

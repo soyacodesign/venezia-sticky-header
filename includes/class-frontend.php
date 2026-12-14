@@ -32,7 +32,7 @@ class Frontend {
 
 		$element->add_render_attribute( '_wrapper', 'class', 'venezia-sticky-header' );
 
-		// Sticky standalone mode (fijar cabecera).
+		// Sticky standalone mode (pins the header).
 		if ( ! empty( $settings['venezia_make_sticky'] ) && 'yes' === $settings['venezia_make_sticky'] ) {
 			$element->add_render_attribute( '_wrapper', 'data-venezia-make-sticky', 'yes' );
 		}
@@ -69,7 +69,7 @@ class Frontend {
 		}
 		$element->add_render_attribute( '_wrapper', 'data-venezia-offset', (string) $offset );
 
-		// Logo alternativo para scroll.
+		// Alternate logo for scroll.
 		if ( ! empty( $settings['venezia_logo_change_image'] ) && 'yes' === $settings['venezia_logo_change_image'] && ! empty( $settings['venezia_logo_scroll_image']['url'] ) ) {
 			$element->add_render_attribute( '_wrapper', 'data-venezia-logo-alt', esc_url( $settings['venezia_logo_scroll_image']['url'] ) );
 		}

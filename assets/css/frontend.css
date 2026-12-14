@@ -2,7 +2,7 @@
  * Venezia — Sticky Header Effects for Elementor - Frontend CSS
  */
 
-/* Fijar cabecera cuando venezia-is-sticky está activo */
+/* Pin the header while venezia-is-sticky is active */
 .venezia-is-sticky {
 	position: fixed !important;
 	top: 0 !important;
@@ -12,7 +12,7 @@
 	z-index: var(--z-index, 9999) !important;
 }
 
-/* Modo transparente encima del banner hero */
+/* Transparent mode over the hero banner */
 .venezia-transparent-header:not(.venezia-is-sticky) {
 	position: absolute !important;
 	top: var(--venezia-transparent-top, auto) !important;
@@ -26,7 +26,7 @@
 	background-color: transparent !important;
 }
 
-/* Espaciador para evitar saltos de layout (CLS = 0) */
+/* Spacer to prevent layout jumps (CLS = 0) */
 .venezia-sticky-spacer {
 	display: block;
 	width: 100%;
@@ -36,7 +36,7 @@
 	border: none !important;
 }
 
-/* Compatibilidad con barra de administración de WordPress */
+/* WordPress admin bar compatibility */
 .admin-bar .venezia-is-sticky {
 	top: 32px !important;
 }
@@ -55,12 +55,12 @@
 	}
 }
 
-/* Ocultar al bajar / Mostrar al subir (F1) */
+/* Hide on scroll down / reveal on scroll up (F1) */
 .venezia-sticky-header.venezia-header-hidden {
 	transform: translateY(-100%) !important;
 }
 
-/* Transiciones fluidas a 60fps — propiedades compositables y estilos que cambian */
+/* Smooth 60fps transitions — compositable properties and changing styles */
 .venezia-sticky-header,
 .venezia-sticky-header .elementor-widget-container,
 .venezia-sticky-header .elementor-nav-menu,
@@ -93,7 +93,7 @@
 				opacity var(--venezia-trans-duration, 0.35s) cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-/* Transición suave para imagen de logo al alternar */
+/* Smooth transition for the logo image while swapping */
 .venezia-sticky-header .elementor-widget-theme-site-logo img,
 .venezia-sticky-header .elementor-widget-image img {
 	transition: opacity 0.2s ease, filter var(--venezia-trans-duration, 0.35s) ease, transform var(--venezia-trans-duration, 0.35s) ease;
@@ -106,13 +106,13 @@
 	filter: invert(var(--venezia-logo-invert, 0%)) brightness(var(--venezia-logo-brightness, 100%)) !important;
 }
 
-/* Soporte y posición para submenús desplegables al fijar cabecera (F9) */
+/* Support and position for dropdown submenus while the header is pinned (F9) */
 .venezia-is-sticky .elementor-nav-menu--dropdown {
 	max-height: calc(100vh - 80px);
 	overflow-y: auto;
 }
 
-/* Desactivación por dispositivo vía CSS (F2) */
+/* Per-device disabling via CSS (F2) */
 @media (min-width: 1025px) {
 	.venezia-off-desktop.venezia-is-sticky {
 		position: static !important;
@@ -140,7 +140,7 @@
 	}
 }
 
-/* Respeto estricto a prefers-reduced-motion (F4) */
+/* Strict respect for prefers-reduced-motion (F4) */
 @media (prefers-reduced-motion: reduce) {
 	.venezia-sticky-header,
 	.venezia-sticky-header * {

@@ -45,7 +45,7 @@ class Elementor_Controls {
 			]
 		);
 
-		// Switcher principal.
+		// Main switcher.
 		$element->add_control(
 			'venezia_enable_sticky_effects',
 			[
@@ -59,7 +59,7 @@ class Elementor_Controls {
 			]
 		);
 
-		// Switcher para vista previa en el editor.
+		// Editor preview switcher.
 		$element->add_control(
 			'venezia_preview_sticky',
 			[
@@ -76,7 +76,7 @@ class Elementor_Controls {
 			]
 		);
 
-		// Fijar cabecera automáticamente.
+		// Pin the header automatically.
 		$element->add_control(
 			'venezia_make_sticky',
 			[
@@ -93,7 +93,7 @@ class Elementor_Controls {
 			]
 		);
 
-		// Cabecera transparente / Overlay encima del Hero.
+		// Transparent header / overlay on top of the hero.
 		$element->add_control(
 			'venezia_transparent_header',
 			[
@@ -111,7 +111,7 @@ class Elementor_Controls {
 			]
 		);
 
-		// Ocultar al bajar / Mostrar al subir (Hide on Scroll Down).
+		// Hide on scroll down / reveal on scroll up (Hide on Scroll Down).
 		$element->add_control(
 			'venezia_hide_on_scroll',
 			[
@@ -129,7 +129,7 @@ class Elementor_Controls {
 			]
 		);
 
-		// Offset de inicio del sticky.
+		// Sticky start offset.
 		$element->add_control(
 			'venezia_sticky_start_offset',
 			[
@@ -155,7 +155,7 @@ class Elementor_Controls {
 			]
 		);
 
-		// Desactivar en dispositivos.
+		// Disable on specific devices.
 		$element->add_control(
 			'venezia_disable_on',
 			[
@@ -177,7 +177,7 @@ class Elementor_Controls {
 			]
 		);
 
-		// Distancia de scroll (offset).
+		// Scroll distance (offset).
 		$element->add_control(
 			'venezia_scroll_offset',
 			[
@@ -202,7 +202,7 @@ class Elementor_Controls {
 			]
 		);
 
-		// Duración de transición fluida.
+		// Smooth transition duration.
 		$element->add_control(
 			'venezia_transition_duration',
 			[
@@ -230,7 +230,7 @@ class Elementor_Controls {
 		);
 
 		// ==========================================
-		// SECCIÓN: CABECERA Y FONDO
+		// SECTION: HEADER & BACKGROUND
 		// ==========================================
 		$element->add_control(
 			'venezia_heading_header',
@@ -244,7 +244,7 @@ class Elementor_Controls {
 			]
 		);
 
-		// Color de fondo del contenedor al hacer scroll.
+		// Container background color on scroll.
 		$element->add_control(
 			'venezia_header_bg_color',
 			[
@@ -259,7 +259,7 @@ class Elementor_Controls {
 			]
 		);
 
-		// Desenfoque Glassmorphism.
+		// Glassmorphism blur.
 		$element->add_control(
 			'venezia_header_blur',
 			[
@@ -283,7 +283,7 @@ class Elementor_Controls {
 			]
 		);
 
-		// Borde inferior.
+		// Bottom border.
 		$element->add_control(
 			'venezia_header_border_color',
 			[
@@ -320,7 +320,7 @@ class Elementor_Controls {
 			]
 		);
 
-		// Sombra de caja.
+		// Box shadow.
 		$element->add_group_control(
 			Group_Control_Box_Shadow::get_type(),
 			[
@@ -333,7 +333,7 @@ class Elementor_Controls {
 			]
 		);
 
-		// Padding responsive al scrollear (achicar cabecera).
+		// Responsive padding on scroll (shrink header).
 		$element->add_responsive_control(
 			'venezia_header_padding',
 			[
@@ -349,7 +349,7 @@ class Elementor_Controls {
 			]
 		);
 
-		// Altura mínima responsive al scrollear.
+		// Responsive minimum height on scroll.
 		$element->add_responsive_control(
 			'venezia_header_min_height',
 			[
@@ -373,7 +373,7 @@ class Elementor_Controls {
 		);
 
 		// ==========================================
-		// SECCIÓN: LOGO AL SCROLLEAR
+		// SECTION: LOGO ON SCROLL
 		// ==========================================
 		$element->add_control(
 			'venezia_heading_logo',
@@ -387,7 +387,7 @@ class Elementor_Controls {
 			]
 		);
 
-		// Reemplazar imagen por logo alternativo.
+		// Swap the image for an alternate logo.
 		$element->add_control(
 			'venezia_logo_change_image',
 			[
@@ -420,7 +420,7 @@ class Elementor_Controls {
 			]
 		);
 
-		// Invertir color con filtro CSS (blanco a negro).
+		// Invert color with a CSS filter (white to black).
 		$element->add_control(
 			'venezia_logo_invert',
 			[
@@ -444,7 +444,7 @@ class Elementor_Controls {
 			]
 		);
 
-		// Brillo de imagen.
+		// Image brightness.
 		$element->add_control(
 			'venezia_logo_brightness',
 			[
@@ -467,7 +467,7 @@ class Elementor_Controls {
 			]
 		);
 
-		// Color de relleno si el logo es SVG inline o texto.
+		// Fill color for inline SVG or text logos.
 		$element->add_control(
 			'venezia_logo_svg_color',
 			[
@@ -482,7 +482,7 @@ class Elementor_Controls {
 			]
 		);
 
-		// Reducir tamaño del logo al scrollear.
+		// Shrink the logo on scroll.
 		$element->add_responsive_control(
 			'venezia_logo_max_height',
 			[
@@ -506,7 +506,7 @@ class Elementor_Controls {
 		);
 
 		// ==========================================
-		// SECCIÓN: MENÚ DE NAVEGACIÓN
+		// SECTION: NAVIGATION MENU
 		// ==========================================
 		$element->add_control(
 			'venezia_heading_menu',
@@ -520,7 +520,7 @@ class Elementor_Controls {
 			]
 		);
 
-		// Color de enlaces del menú.
+		// Menu link color.
 		$element->add_control(
 			'venezia_menu_item_color',
 			[
@@ -536,7 +536,7 @@ class Elementor_Controls {
 			]
 		);
 
-		// Color hover de enlaces del menú.
+		// Menu link hover color.
 		$element->add_control(
 			'venezia_menu_item_hover_color',
 			[
@@ -552,7 +552,7 @@ class Elementor_Controls {
 			]
 		);
 
-		// Color enlace activo.
+		// Active link color.
 		$element->add_control(
 			'venezia_menu_item_active_color',
 			[
@@ -568,7 +568,7 @@ class Elementor_Controls {
 			]
 		);
 
-		// Color del indicador / subrayado (pointer).
+		// Pointer / underline color.
 		$element->add_control(
 			'venezia_menu_pointer_color',
 			[
@@ -583,7 +583,7 @@ class Elementor_Controls {
 			]
 		);
 
-		// Color icono menú hamburguesa (móvil).
+		// Hamburger menu icon color (mobile).
 		$element->add_control(
 			'venezia_menu_toggle_color',
 			[
@@ -598,7 +598,7 @@ class Elementor_Controls {
 			]
 		);
 
-		// Fondo submenú desplegable.
+		// Dropdown submenu background.
 		$element->add_control(
 			'venezia_menu_dropdown_bg',
 			[
@@ -613,7 +613,7 @@ class Elementor_Controls {
 			]
 		);
 
-		// Color texto submenú desplegable.
+		// Dropdown submenu text color.
 		$element->add_control(
 			'venezia_menu_dropdown_color',
 			[
@@ -629,7 +629,7 @@ class Elementor_Controls {
 		);
 
 		// ==========================================
-		// SECCIÓN: BOTONES AL SCROLLEAR
+		// SECTION: BUTTONS ON SCROLL
 		// ==========================================
 		$element->add_control(
 			'venezia_heading_buttons',
@@ -643,7 +643,7 @@ class Elementor_Controls {
 			]
 		);
 
-		// Texto del botón.
+		// Button text.
 		$element->add_control(
 			'venezia_button_text_color',
 			[
@@ -658,7 +658,7 @@ class Elementor_Controls {
 			]
 		);
 
-		// Fondo del botón.
+		// Button background.
 		$element->add_control(
 			'venezia_button_bg_color',
 			[
@@ -673,7 +673,7 @@ class Elementor_Controls {
 			]
 		);
 
-		// Borde del botón.
+		// Button border.
 		$element->add_control(
 			'venezia_button_border_color',
 			[
@@ -688,7 +688,7 @@ class Elementor_Controls {
 			]
 		);
 
-		// Hover texto del botón.
+		// Button hover text.
 		$element->add_control(
 			'venezia_button_hover_text_color',
 			[
@@ -703,7 +703,7 @@ class Elementor_Controls {
 			]
 		);
 
-		// Hover fondo del botón.
+		// Button hover background.
 		$element->add_control(
 			'venezia_button_hover_bg_color',
 			[
@@ -718,7 +718,7 @@ class Elementor_Controls {
 			]
 		);
 
-		// Hover borde del botón.
+		// Button hover border.
 		$element->add_control(
 			'venezia_button_hover_border_color',
 			[
@@ -734,7 +734,7 @@ class Elementor_Controls {
 		);
 
 		// ==========================================
-		// SECCIÓN: ICONOS AL SCROLLEAR
+		// SECTION: ICONS ON SCROLL
 		// ==========================================
 		$element->add_control(
 			'venezia_heading_icons',
@@ -748,7 +748,7 @@ class Elementor_Controls {
 			]
 		);
 
-		// Color de iconos normal.
+		// Normal icon color.
 		$element->add_control(
 			'venezia_icon_color',
 			[
@@ -765,7 +765,7 @@ class Elementor_Controls {
 			]
 		);
 
-		// Color de iconos hover.
+		// Icon hover color.
 		$element->add_control(
 			'venezia_icon_hover_color',
 			[
@@ -782,7 +782,7 @@ class Elementor_Controls {
 			]
 		);
 
-		// Fondo de iconos (enmarcados).
+		// Icon background (framed).
 		$element->add_control(
 			'venezia_icon_bg_color',
 			[
@@ -798,7 +798,7 @@ class Elementor_Controls {
 		);
 
 		// ==========================================
-		// SECCIÓN: TEXTOS Y TÍTULOS GENERALES
+		// SECTION: GENERAL TEXT & HEADINGS
 		// ==========================================
 		$element->add_control(
 			'venezia_heading_typography',
@@ -812,7 +812,7 @@ class Elementor_Controls {
 			]
 		);
 
-		// Color de títulos y textos.
+		// Headings and text color.
 		$element->add_control(
 			'venezia_text_color',
 			[
@@ -827,7 +827,7 @@ class Elementor_Controls {
 			]
 		);
 
-		// Color de otros enlaces generales.
+		// Other general link color.
 		$element->add_control(
 			'venezia_text_links_color',
 			[

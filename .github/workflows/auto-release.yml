@@ -12,7 +12,7 @@ jobs:
       contents: write
     steps:
       - name: Checkout code
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           fetch-depth: 0
 
@@ -30,11 +30,11 @@ jobs:
           if [ -z "$PREVIOUS_TAG" ]; then
             git log --no-merges --pretty=format:"* %s" | grep -vEi "^\* (chore|docs|test|ci):" > release_notes.md || true
           else
-            git log ${PREVIOUS_TAG}..HEAD --no-merges --pretty=format:"* %s" | grep -vEi "^\* (chore|docs|test|ci):" > release_notes.md || true
+            git log "${PREVIOUS_TAG}..HEAD" --no-merges --pretty=format:"* %s" | grep -vEi "^\* (chore|docs|test|ci):" > release_notes.md || true
           fi
 
       - name: Create Release
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@3bb12739c298aeb8a4eeaf626c5b8d85266b0e65 # v2
         with:
           name: Release ${{ github.ref_name }}
           body_path: release_notes.md

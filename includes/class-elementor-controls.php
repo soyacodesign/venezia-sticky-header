@@ -756,7 +756,6 @@ class Elementor_Controls {
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
 					$scope . ' .elementor-widget-icon .elementor-icon, ' . $scope . ' .elementor-widget-icon .elementor-icon i, ' . $scope . ' .elementor-widget-icon .elementor-icon svg, ' . $scope . ' .elementor-widget-icon .elementor-icon svg path, ' . $scope . ' .elementor-widget .elementor-icon, ' . $scope . ' .elementor-widget .elementor-icon i, ' . $scope . ' .elementor-widget .elementor-icon svg, ' . $scope . ' .elementor-widget .elementor-icon svg path, ' . $scope . ' .elementor-widget-social-icons .elementor-social-icon' => 'color: {{VALUE}} !important; fill: {{VALUE}} !important; stroke: {{VALUE}} !important;',
-					$scope . ' .acodesign-wishlist-counter-link, ' . $scope . ' .acodesign-wishlist-counter-link svg, ' . $scope . ' .acodesign-wishlist-counter-link svg path' => 'color: {{VALUE}} !important; stroke: {{VALUE}} !important;',
 					$scope . ' .elementor-widget-woocommerce-menu-cart .elementor-button-icon svg, ' . $scope . ' .elementor-widget-woocommerce-menu-cart .elementor-button-icon svg path' => 'color: {{VALUE}} !important; fill: {{VALUE}} !important;',
 					$scope . ' .elementor-widget-woocommerce-menu-cart .woocommerce-Price-amount' => 'color: {{VALUE}} !important;',
 				],
@@ -774,7 +773,6 @@ class Elementor_Controls {
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
 					$scope . ' .elementor-widget-icon:hover .elementor-icon, ' . $scope . ' .elementor-widget-icon .elementor-icon:hover, ' . $scope . ' .elementor-widget-icon .elementor-icon:hover i, ' . $scope . ' .elementor-widget-icon .elementor-icon:hover svg, ' . $scope . ' .elementor-widget-icon .elementor-icon:hover svg path, ' . $scope . ' .elementor-widget .elementor-icon:hover, ' . $scope . ' .elementor-widget .elementor-icon:hover i, ' . $scope . ' .elementor-widget .elementor-icon:hover svg, ' . $scope . ' .elementor-widget .elementor-icon:hover svg path, ' . $scope . ' .elementor-widget-social-icons .elementor-social-icon:hover' => 'color: {{VALUE}} !important; fill: {{VALUE}} !important; stroke: {{VALUE}} !important;',
-					$scope . ' .acodesign-wishlist-counter-link:hover, ' . $scope . ' .acodesign-wishlist-counter-link:hover svg, ' . $scope . ' .acodesign-wishlist-counter-link:hover svg path' => 'color: {{VALUE}} !important; stroke: {{VALUE}} !important;',
 					$scope . ' .elementor-widget-woocommerce-menu-cart .elementor-menu-cart__toggle_button:hover .elementor-button-icon svg, ' . $scope . ' .elementor-widget-woocommerce-menu-cart .elementor-menu-cart__toggle_button:hover .elementor-button-icon svg path' => 'color: {{VALUE}} !important; fill: {{VALUE}} !important;',
 					$scope . ' .elementor-widget-woocommerce-menu-cart .elementor-menu-cart__toggle_button:hover .woocommerce-Price-amount' => 'color: {{VALUE}} !important;',
 				],

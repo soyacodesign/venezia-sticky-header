@@ -1,15 +1,15 @@
 # Copyright (C) 2026 ACO Dev
-# This file is distributed under the same license as the Venezia — Sticky Header Effects for Elementor plugin.
+# This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Venezia — Sticky Header Effects for Elementor 0.0.1\n"
-"Report-Msgid-Bugs-To: https://acodesign.dev/\n"
+"Project-Id-Version: Venezia — Sticky Header Effects for Elementor 0.0.3\n"
+"Report-Msgid-Bugs-To: https://acodesign.dev\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-10-12T14:21:35+00:00\n"
+"POT-Creation-Date: 2026-12-14T00:29:26+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: venezia-sticky-header\n"
@@ -35,276 +35,280 @@ msgstr ""
 msgid "ACO Dev"
 msgstr ""
 
-#: includes/class-elementor-controls.php:38
+#: includes/class-elementor-controls.php:43
 msgid "Venezia — Sticky Header Effects"
 msgstr ""
 
-#: includes/class-elementor-controls.php:47
+#: includes/class-elementor-controls.php:52
 msgid "Enable Scroll Effects"
 msgstr ""
 
-#: includes/class-elementor-controls.php:49
-#: includes/class-elementor-controls.php:80
-#: includes/class-elementor-controls.php:97
-#: includes/class-elementor-controls.php:115
-#: includes/class-elementor-controls.php:390
+#: includes/class-elementor-controls.php:54
+#: includes/class-elementor-controls.php:85
+#: includes/class-elementor-controls.php:102
+#: includes/class-elementor-controls.php:120
+#: includes/class-elementor-controls.php:396
 msgid "Yes"
 msgstr ""
 
-#: includes/class-elementor-controls.php:50
-#: includes/class-elementor-controls.php:81
-#: includes/class-elementor-controls.php:98
-#: includes/class-elementor-controls.php:116
-#: includes/class-elementor-controls.php:391
+#: includes/class-elementor-controls.php:55
+#: includes/class-elementor-controls.php:86
+#: includes/class-elementor-controls.php:103
+#: includes/class-elementor-controls.php:121
+#: includes/class-elementor-controls.php:397
 msgid "No"
 msgstr ""
 
-#: includes/class-elementor-controls.php:53
+#: includes/class-elementor-controls.php:58
 msgid "Apply style transitions only when scrolling down."
 msgstr ""
 
-#: includes/class-elementor-controls.php:61
+#: includes/class-elementor-controls.php:66
 msgid "👁️ Preview in Editor"
 msgstr ""
 
-#: includes/class-elementor-controls.php:63
+#: includes/class-elementor-controls.php:68
 msgid "Active"
 msgstr ""
 
-#: includes/class-elementor-controls.php:64
+#: includes/class-elementor-controls.php:69
 msgid "Normal"
 msgstr ""
 
-#: includes/class-elementor-controls.php:67
+#: includes/class-elementor-controls.php:72
 msgid "Temporarily preview scroll appearance inside Elementor editor."
 msgstr ""
 
-#: includes/class-elementor-controls.php:78
+#: includes/class-elementor-controls.php:83
 msgid "Sticky Header"
 msgstr ""
 
-#: includes/class-elementor-controls.php:84
+#: includes/class-elementor-controls.php:89
 msgid "Fixes header at the top of the viewport."
 msgstr ""
 
-#: includes/class-elementor-controls.php:95
+#: includes/class-elementor-controls.php:100
 msgid "Transparent Header (Hero Overlay)"
 msgstr ""
 
-#: includes/class-elementor-controls.php:101
+#: includes/class-elementor-controls.php:106
 msgid "Overlays header on top of the hero banner with a transparent background until scroll. Recommended for top-level headers without elements above."
 msgstr ""
 
-#: includes/class-elementor-controls.php:113
+#: includes/class-elementor-controls.php:118
 msgid "Hide on Scroll Down"
 msgstr ""
 
-#: includes/class-elementor-controls.php:119
+#: includes/class-elementor-controls.php:124
 msgid "Hides header when scrolling down and reveals it when scrolling up."
 msgstr ""
 
-#: includes/class-elementor-controls.php:131
+#: includes/class-elementor-controls.php:136
 msgid "Sticky Start Offset (px)"
 msgstr ""
 
-#: includes/class-elementor-controls.php:145
+#: includes/class-elementor-controls.php:150
 msgid "Extra scroll offset past the header's natural position before it sticks."
 msgstr ""
 
-#: includes/class-elementor-controls.php:157
+#: includes/class-elementor-controls.php:162
 msgid "Disable Sticky On"
 msgstr ""
 
-#: includes/class-elementor-controls.php:161
+#: includes/class-elementor-controls.php:166
 msgid "Desktop"
 msgstr ""
 
-#: includes/class-elementor-controls.php:162
+#: includes/class-elementor-controls.php:167
 msgid "Tablet"
 msgstr ""
 
-#: includes/class-elementor-controls.php:163
+#: includes/class-elementor-controls.php:168
 msgid "Mobile"
 msgstr ""
 
-#: includes/class-elementor-controls.php:167
+#: includes/class-elementor-controls.php:172
 msgid "Select device viewports where sticky header should be disabled."
 msgstr ""
 
-#: includes/class-elementor-controls.php:179
+#: includes/class-elementor-controls.php:184
 msgid "Scroll Offset Threshold (px)"
 msgstr ""
 
-#: includes/class-elementor-controls.php:193
+#: includes/class-elementor-controls.php:198
 msgid "Pixels of scroll down before activating styles and colors."
 msgstr ""
 
-#: includes/class-elementor-controls.php:204
+#: includes/class-elementor-controls.php:209
 msgid "Transition Duration (seconds)"
 msgstr ""
 
-#: includes/class-elementor-controls.php:233
+#: includes/class-elementor-controls.php:238
 msgid "Header & Background on Scroll"
 msgstr ""
 
-#: includes/class-elementor-controls.php:246
+#: includes/class-elementor-controls.php:251
 msgid "Sticky Background Color"
 msgstr ""
 
-#: includes/class-elementor-controls.php:261
+#: includes/class-elementor-controls.php:266
 msgid "Blur Effect (Glassmorphism)"
 msgstr ""
 
-#: includes/class-elementor-controls.php:284
+#: includes/class-elementor-controls.php:279
+msgid "Applies a glassmorphism backdrop blur on scroll. Note: a blurred header creates a containing block, so fixed-position elements rendered inside it (cart drawers, off-canvas panels) will be clipped to the header."
+msgstr ""
+
+#: includes/class-elementor-controls.php:290
 msgid "Bottom Border Color"
 msgstr ""
 
-#: includes/class-elementor-controls.php:298
+#: includes/class-elementor-controls.php:304
 msgid "Bottom Border Width (px)"
 msgstr ""
 
-#: includes/class-elementor-controls.php:322
+#: includes/class-elementor-controls.php:328
 msgid "Box Shadow on Scroll"
 msgstr ""
 
-#: includes/class-elementor-controls.php:334
+#: includes/class-elementor-controls.php:340
 msgid "Sticky Padding (Shrink Header)"
 msgstr ""
 
-#: includes/class-elementor-controls.php:350
+#: includes/class-elementor-controls.php:356
 msgid "Sticky Minimum Height (px)"
 msgstr ""
 
-#: includes/class-elementor-controls.php:375
+#: includes/class-elementor-controls.php:381
 msgid "Logo on Scroll"
 msgstr ""
 
-#: includes/class-elementor-controls.php:388
+#: includes/class-elementor-controls.php:394
 msgid "Change Logo Image on Scroll"
 msgstr ""
 
-#: includes/class-elementor-controls.php:394
+#: includes/class-elementor-controls.php:400
 msgid "Show an alternate logo image when scrolling (e.g. dark logo for light sticky header)."
 msgstr ""
 
-#: includes/class-elementor-controls.php:404
+#: includes/class-elementor-controls.php:410
 msgid "Alternate Logo for Scroll"
 msgstr ""
 
-#: includes/class-elementor-controls.php:413
+#: includes/class-elementor-controls.php:419
 msgid "Select or upload alternate logo displayed on scroll."
 msgstr ""
 
-#: includes/class-elementor-controls.php:421
+#: includes/class-elementor-controls.php:427
 msgid "Invert Logo Color (%)"
 msgstr ""
 
-#: includes/class-elementor-controls.php:434
+#: includes/class-elementor-controls.php:440
 msgid "Inverts logo color with CSS filter (useful to turn white logo to black without uploading another file)."
 msgstr ""
 
-#: includes/class-elementor-controls.php:445
+#: includes/class-elementor-controls.php:451
 msgid "Logo Brightness (%)"
 msgstr ""
 
-#: includes/class-elementor-controls.php:468
+#: includes/class-elementor-controls.php:474
 msgid "Logo Color (SVG Fill / Text)"
 msgstr ""
 
-#: includes/class-elementor-controls.php:483
+#: includes/class-elementor-controls.php:489
 msgid "Sticky Logo Maximum Height (px)"
 msgstr ""
 
-#: includes/class-elementor-controls.php:508
+#: includes/class-elementor-controls.php:514
 msgid "Navigation Menu on Scroll"
 msgstr ""
 
-#: includes/class-elementor-controls.php:521
+#: includes/class-elementor-controls.php:527
 msgid "Menu Link Color"
 msgstr ""
 
-#: includes/class-elementor-controls.php:536
+#: includes/class-elementor-controls.php:543
 msgid "Menu Link Hover Color"
 msgstr ""
 
-#: includes/class-elementor-controls.php:551
+#: includes/class-elementor-controls.php:559
 msgid "Active Menu Link Color"
 msgstr ""
 
-#: includes/class-elementor-controls.php:566
+#: includes/class-elementor-controls.php:575
 msgid "Menu Pointer / Underline Color"
 msgstr ""
 
-#: includes/class-elementor-controls.php:581
+#: includes/class-elementor-controls.php:590
 msgid "Mobile Menu Toggle Color (Hamburger)"
 msgstr ""
 
-#: includes/class-elementor-controls.php:596
+#: includes/class-elementor-controls.php:605
 msgid "Dropdown Submenu Background"
 msgstr ""
 
-#: includes/class-elementor-controls.php:611
+#: includes/class-elementor-controls.php:620
 msgid "Dropdown Submenu Text Color"
 msgstr ""
 
-#: includes/class-elementor-controls.php:628
+#: includes/class-elementor-controls.php:637
 msgid "Buttons on Scroll"
 msgstr ""
 
-#: includes/class-elementor-controls.php:641
+#: includes/class-elementor-controls.php:650
 msgid "Button Text Color"
 msgstr ""
 
-#: includes/class-elementor-controls.php:656
+#: includes/class-elementor-controls.php:665
 msgid "Button Background Color"
 msgstr ""
 
-#: includes/class-elementor-controls.php:671
+#: includes/class-elementor-controls.php:680
 msgid "Button Border Color"
 msgstr ""
 
-#: includes/class-elementor-controls.php:686
+#: includes/class-elementor-controls.php:695
 msgid "Button Hover Text Color"
 msgstr ""
 
-#: includes/class-elementor-controls.php:701
+#: includes/class-elementor-controls.php:710
 msgid "Button Hover Background Color"
 msgstr ""
 
-#: includes/class-elementor-controls.php:716
+#: includes/class-elementor-controls.php:725
 msgid "Button Hover Border Color"
 msgstr ""
 
-#: includes/class-elementor-controls.php:733
+#: includes/class-elementor-controls.php:742
 msgid "Icons on Scroll"
 msgstr ""
 
-#: includes/class-elementor-controls.php:746
+#: includes/class-elementor-controls.php:755
 msgid "Icon Color"
 msgstr ""
 
-#: includes/class-elementor-controls.php:761
+#: includes/class-elementor-controls.php:772
 msgid "Icon Hover Color"
 msgstr ""
 
-#: includes/class-elementor-controls.php:776
+#: includes/class-elementor-controls.php:789
 msgid "Icon Background Color"
 msgstr ""
 
-#: includes/class-elementor-controls.php:793
+#: includes/class-elementor-controls.php:806
 msgid "Typography & Headings on Scroll"
 msgstr ""
 
-#: includes/class-elementor-controls.php:806
+#: includes/class-elementor-controls.php:819
 msgid "Headings & Text Color"
 msgstr ""
 
-#: includes/class-elementor-controls.php:821
+#: includes/class-elementor-controls.php:834
 msgid "General Links Color"
 msgstr ""
 
 #. translators: 1: Plugin name, 2: Elementor link
-#: venezia-sticky-header.php:65
+#: venezia-sticky-header.php:67
 #, php-format
 msgid "\"%1$s\" requires %2$s to be installed and active."
 msgstr ""

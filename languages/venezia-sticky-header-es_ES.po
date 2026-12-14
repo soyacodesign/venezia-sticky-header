@@ -3,7 +3,7 @@
 # This file is distributed under the same license as the Venezia — Sticky Header Effects for Elementor plugin.
 msgid ""
 msgstr ""
-"Project-Id-Version: Venezia — Sticky Header Effects for Elementor 0.0.1\n"
+"Project-Id-Version: Venezia — Sticky Header Effects for Elementor 0.0.3\n"
 "Report-Msgid-Bugs-To: https://acodesign.dev/\n"
 "Last-Translator: ACO Dev <dev@acodesign.dev>\n"
 "Language-Team: Spanish (Spain) <es@li.org>\n"
@@ -153,6 +153,10 @@ msgstr "Color de Fondo Sticky"
 #: includes/class-elementor-controls.php:243
 msgid "Blur Effect (Glassmorphism)"
 msgstr "Desenfoque / Blur (Glassmorphism)"
+
+#: includes/class-elementor-controls.php:279
+msgid "Applies a glassmorphism backdrop blur on scroll. Note: a blurred header creates a containing block, so fixed-position elements rendered inside it (cart drawers, off-canvas panels) will be clipped to the header."
+msgstr "Aplica un desenfoque tipo glassmorphism al hacer scroll. Nota: una cabecera con blur crea un containing block, por lo que los elementos con posición fija dentro de ella (carrito, off-canvas) quedarán recortados a la cabecera."
 
 #: includes/class-elementor-controls.php:266
 msgid "Bottom Border Color"

@@ -4,7 +4,7 @@ Tags: elementor, sticky header, header scroll, logo switcher, header colors
 Requires at least: 5.8
 Tested up to: 6.8
 Requires PHP: 7.4
-Stable tag: 0.0.2
+Stable tag: 0.0.3
 License: GPLv2 or later
 Donate link: https://acodesign.dev/
 
@@ -47,6 +47,18 @@ When your sticky header transitions to a fixed position, Venezia dynamically man
 
 == Changelog ==
 
+= 0.0.3 =
+* Fix: The layout spacer now reserves the header's natural height, so shrinking the header on scroll no longer shifts page content (CLS).
+* Fix: Per-device "Disable Sticky On" is now honored by the script, including inline compensation and the hidden state.
+* Fix: Scroll offset 0 is respected instead of falling back to 50px.
+* Fix: Rapid threshold crossings no longer leave the alternate logo active.
+* Fix: Editor preview uses the preview iframe window.
+* Fix: Elementor global colors now apply to buttons, menus, headings and icons on scroll.
+* Fix: Logo invert and brightness can be combined.
+* Fix: The admin bar no longer leaves a gap on screens up to 600px.
+* Fix: Sticky padding and minimum height no longer cause a layout jump.
+* Tweak: Removed a private selector hardcoded in the stylesheet.
+
 = 0.0.2 =
 * Fix: Remove will-change: transform to prevent containing block trap on position: fixed child drawers (WooCommerce Menu Cart, Off-Canvas).
 * Fix: Respect Elementor container z-index with var(--z-index, 9999).
@@ -55,6 +67,9 @@ When your sticky header transitions to a fixed position, Venezia dynamically man
 * Initial release with 60fps GPU animations, layout spacer, transparent hero overlay, responsive toggles, and live editor preview.
 
 == Upgrade Notice ==
+
+= 0.0.3 =
+Fixes layout shift on scroll, per-device sticky disabling, zero scroll offsets, logo swap races, global color overrides on scrolled widgets, and the mobile admin bar offset.
 
 = 0.0.2 =
 Fixes drawer and modal viewport entrapment for WooCommerce Menu Cart and Off-Canvas widgets.

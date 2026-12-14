@@ -6,7 +6,7 @@ param(
 $ErrorActionPreference = "Stop"
 
 Write-Host "Updating POT file for $Slug..."
-wp i18n make-pot . "languages/$Slug.pot" --slug="$Slug" --domain="$Slug"
+wp i18n make-pot . "languages/$Slug.pot" --slug="$Slug" --domain="$Slug" --headers='{\"Report-Msgid-Bugs-To\":\"https://acodesign.dev\"}'
 
 $poFile = "languages/${Slug}-es_ES.po"
 $moFile = "languages/${Slug}-es_ES.mo"

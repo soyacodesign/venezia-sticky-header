@@ -567,7 +567,28 @@
 		initVeneziaHeaders();
 	}
 
-	if (window.elementorFrontend && window.elementorFrontend.hooks) {
-		window.elementorFrontend.hooks.addAction('frontend/element_ready/global', initVeneziaHeaders);
+	/**
+	 * Registers the per-element hook once the Elementor frontend API exists.
+	 */
+	function bindElementorHooks() {
+		if (window.elementorFrontend && window.elementorFrontend.hooks) {
+			window.elementorFrontend.hooks.addAction('frontend/element_ready/global', initVeneziaHeaders);
+		}
 	}
+
+	function onElementorFrontendInit() {
+		bindElementorHooks();
+		initVeneziaHeaders();
+	}
+
+	// Elementor dispatches 'elementor/frontend/init' as a native CustomEvent on
+	// window, so late-rendered headers are picked up even if this script runs
+	// before elementorFrontend exists. The jQuery listener covers Elementor 3.x.
+	window.addEventListener('elementor/frontend/init', onElementorFrontendInit);
+
+	if (window.jQuery) {
+		window.jQuery(window).on('elementor/frontend/init', onElementorFrontendInit);
+	}
+
+	bindElementorHooks();
 })();

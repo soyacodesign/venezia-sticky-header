@@ -276,7 +276,8 @@ class Elementor_Controls {
 				'selectors'  => [
 					$scope => '-webkit-backdrop-filter: blur({{SIZE}}{{UNIT}}) !important; backdrop-filter: blur({{SIZE}}{{UNIT}}) !important;',
 				],
-				'condition'  => [
+				'description' => esc_html__( 'Applies a glassmorphism backdrop blur on scroll. Note: a blurred header creates a containing block, so fixed-position elements rendered inside it (cart drawers, off-canvas panels) will be clipped to the header.', 'venezia-sticky-header' ),
+				'condition'   => [
 					'venezia_enable_sticky_effects' => 'yes',
 				],
 			]

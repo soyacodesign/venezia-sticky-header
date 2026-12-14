@@ -41,9 +41,17 @@
 	top: 32px !important;
 }
 
-@media screen and (max-width: 782px) {
+@media screen and (min-width: 601px) and (max-width: 782px) {
 	.admin-bar .venezia-is-sticky {
 		top: 46px !important;
+	}
+}
+
+/* WP core switches #wpadminbar to position:absolute at <=600px, so the header
+   must pin to the viewport top instead of leaving a 46px gap. */
+@media screen and (max-width: 600px) {
+	.admin-bar .venezia-is-sticky {
+		top: 0 !important;
 	}
 }
 

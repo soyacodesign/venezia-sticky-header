@@ -73,5 +73,14 @@ class Frontend {
 		if ( ! empty( $settings['venezia_logo_change_image'] ) && 'yes' === $settings['venezia_logo_change_image'] && ! empty( $settings['venezia_logo_scroll_image']['url'] ) ) {
 			$element->add_render_attribute( '_wrapper', 'data-venezia-logo-alt', esc_url( $settings['venezia_logo_scroll_image']['url'] ) );
 		}
+
+		// Logo CSS filters (invert/brightness): JS tags the resolved logo so the
+		// filter never reaches images inside menus, carts or off-canvas widgets.
+		$has_logo_filter = ( isset( $settings['venezia_logo_invert']['size'] ) && '' !== $settings['venezia_logo_invert']['size'] )
+			|| ( isset( $settings['venezia_logo_brightness']['size'] ) && '' !== $settings['venezia_logo_brightness']['size'] );
+
+		if ( $has_logo_filter ) {
+			$element->add_render_attribute( '_wrapper', 'data-venezia-logo-filter', 'yes' );
+		}
 	}
 }

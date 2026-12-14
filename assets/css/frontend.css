@@ -94,6 +94,13 @@
 	transition: opacity 0.2s ease, filter var(--venezia-trans-duration, 0.35s) ease, transform var(--venezia-trans-duration, 0.35s) ease;
 }
 
+/* Logo filters are composed here because generated CSS cannot declare the same
+   `filter` property twice without one slider overriding the other. The class is
+   added by JS to the resolved logo only, so menu/cart images are never filtered. */
+.venezia-sticky-header.venezia-header-scrolled .venezia-logo-filter {
+	filter: invert(var(--venezia-logo-invert, 0%)) brightness(var(--venezia-logo-brightness, 100%)) !important;
+}
+
 /* Soporte y posición para submenús desplegables al fijar cabecera (F9) */
 .venezia-is-sticky .elementor-nav-menu--dropdown {
 	max-height: calc(100vh - 80px);

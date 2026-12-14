@@ -32,6 +32,11 @@ class Elementor_Controls {
 	 * @param array        $args
 	 */
 	public function register_sticky_controls( Element_Base $element, $args ) {
+		// Child selectors must outrank Elementor's native widget rules (4-5
+		// classes) without relying on !important, which Elementor strips when the
+		// value is a global color. All chained classes live on the same wrapper.
+		$scope = '{{WRAPPER}}.venezia-sticky-header.venezia-header-scrolled.elementor-element';
+
 		$element->start_controls_section(
 			'venezia_sticky_header_section',
 			[
@@ -246,7 +251,7 @@ class Elementor_Controls {
 				'label'     => esc_html__( 'Sticky Background Color', 'venezia-sticky-header' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
-					'{{WRAPPER}}.venezia-header-scrolled' => 'background-color: {{VALUE}} !important;',
+					$scope => 'background-color: {{VALUE}} !important;',
 				],
 				'condition' => [
 					'venezia_enable_sticky_effects' => 'yes',
@@ -269,7 +274,7 @@ class Elementor_Controls {
 					],
 				],
 				'selectors'  => [
-					'{{WRAPPER}}.venezia-header-scrolled' => '-webkit-backdrop-filter: blur({{SIZE}}{{UNIT}}) !important; backdrop-filter: blur({{SIZE}}{{UNIT}}) !important;',
+					$scope => '-webkit-backdrop-filter: blur({{SIZE}}{{UNIT}}) !important; backdrop-filter: blur({{SIZE}}{{UNIT}}) !important;',
 				],
 				'condition'  => [
 					'venezia_enable_sticky_effects' => 'yes',
@@ -284,7 +289,7 @@ class Elementor_Controls {
 				'label'     => esc_html__( 'Bottom Border Color', 'venezia-sticky-header' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
-					'{{WRAPPER}}.venezia-header-scrolled' => 'border-bottom-color: {{VALUE}} !important;',
+					$scope => 'border-bottom-color: {{VALUE}} !important;',
 				],
 				'condition' => [
 					'venezia_enable_sticky_effects' => 'yes',
@@ -306,7 +311,7 @@ class Elementor_Controls {
 					],
 				],
 				'selectors'  => [
-					'{{WRAPPER}}.venezia-header-scrolled' => 'border-bottom-width: {{SIZE}}{{UNIT}} !important; border-bottom-style: solid !important;',
+					$scope => 'border-bottom-width: {{SIZE}}{{UNIT}} !important; border-bottom-style: solid !important;',
 				],
 				'condition'  => [
 					'venezia_enable_sticky_effects' => 'yes',
@@ -320,7 +325,7 @@ class Elementor_Controls {
 			[
 				'name'      => 'venezia_header_box_shadow',
 				'label'     => esc_html__( 'Box Shadow on Scroll', 'venezia-sticky-header' ),
-				'selector'  => '{{WRAPPER}}.venezia-header-scrolled',
+				'selector'  => $scope,
 				'condition' => [
 					'venezia_enable_sticky_effects' => 'yes',
 				],
@@ -335,7 +340,7 @@ class Elementor_Controls {
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => [ 'px', 'em', '%' ],
 				'selectors'  => [
-					'{{WRAPPER}}.venezia-header-scrolled' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}} !important;',
+					$scope => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}} !important;',
 				],
 				'condition'  => [
 					'venezia_enable_sticky_effects' => 'yes',
@@ -358,7 +363,7 @@ class Elementor_Controls {
 					],
 				],
 				'selectors'  => [
-					'{{WRAPPER}}.venezia-header-scrolled' => 'min-height: {{SIZE}}{{UNIT}} !important;',
+					$scope => 'min-height: {{SIZE}}{{UNIT}} !important;',
 				],
 				'condition'  => [
 					'venezia_enable_sticky_effects' => 'yes',
@@ -429,7 +434,7 @@ class Elementor_Controls {
 					],
 				],
 				'selectors'   => [
-					'{{WRAPPER}}.venezia-header-scrolled .elementor-widget-theme-site-logo img, {{WRAPPER}}.venezia-header-scrolled .elementor-widget-image img, {{WRAPPER}}.venezia-header-scrolled .custom-logo' => 'filter: invert({{SIZE}}%) !important;',
+					$scope => '--venezia-logo-invert: {{SIZE}}%;',
 				],
 				'description' => esc_html__( 'Inverts logo color with CSS filter (useful to turn white logo to black without uploading another file).', 'venezia-sticky-header' ),
 				'condition'   => [
@@ -453,7 +458,7 @@ class Elementor_Controls {
 					],
 				],
 				'selectors'  => [
-					'{{WRAPPER}}.venezia-header-scrolled .elementor-widget-theme-site-logo img, {{WRAPPER}}.venezia-header-scrolled .elementor-widget-image img' => 'filter: brightness({{SIZE}}%) !important;',
+					$scope => '--venezia-logo-brightness: {{SIZE}}%;',
 				],
 				'condition'  => [
 					'venezia_enable_sticky_effects' => 'yes',
@@ -468,7 +473,7 @@ class Elementor_Controls {
 				'label'     => esc_html__( 'Logo Color (SVG Fill / Text)', 'venezia-sticky-header' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
-					'{{WRAPPER}}.venezia-header-scrolled .elementor-widget-theme-site-logo svg path, {{WRAPPER}}.venezia-header-scrolled .elementor-widget-image svg path, {{WRAPPER}}.venezia-header-scrolled .elementor-widget-theme-site-logo svg, {{WRAPPER}}.venezia-header-scrolled .elementor-widget-image svg' => 'fill: {{VALUE}} !important; color: {{VALUE}} !important;',
+					$scope . ' .elementor-widget-theme-site-logo svg path, ' . $scope . ' .elementor-widget-image svg path, ' . $scope . ' .elementor-widget-theme-site-logo svg, ' . $scope . ' .elementor-widget-image svg' => 'fill: {{VALUE}} !important; color: {{VALUE}} !important;',
 				],
 				'condition' => [
 					'venezia_enable_sticky_effects' => 'yes',
@@ -491,7 +496,7 @@ class Elementor_Controls {
 					],
 				],
 				'selectors'  => [
-					'{{WRAPPER}}.venezia-header-scrolled .elementor-widget-theme-site-logo img, {{WRAPPER}}.venezia-header-scrolled .elementor-widget-image img, {{WRAPPER}}.venezia-header-scrolled .elementor-widget-theme-site-logo svg, {{WRAPPER}}.venezia-header-scrolled .elementor-widget-image svg' => 'max-height: {{SIZE}}{{UNIT}} !important; width: auto !important;',
+					$scope . ' .elementor-widget-theme-site-logo img, ' . $scope . ' .elementor-widget-image img, ' . $scope . ' .elementor-widget-theme-site-logo svg, ' . $scope . ' .elementor-widget-image svg' => 'max-height: {{SIZE}}{{UNIT}} !important; width: auto !important;',
 				],
 				'condition'  => [
 					'venezia_enable_sticky_effects' => 'yes',
@@ -521,8 +526,8 @@ class Elementor_Controls {
 				'label'     => esc_html__( 'Menu Link Color', 'venezia-sticky-header' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
-					'{{WRAPPER}}.venezia-header-scrolled .elementor-nav-menu .elementor-item, {{WRAPPER}}.venezia-header-scrolled .elementor-nav-menu--main a, {{WRAPPER}}.venezia-header-scrolled .e-n-menu .e-n-menu-title-text' => 'color: {{VALUE}} !important;',
-					'{{WRAPPER}}.venezia-header-scrolled .elementor-widget-n-menu' => '--n-menu-title-color-normal: {{VALUE}} !important; --n-menu-dropdown-indicator-color-normal: {{VALUE}} !important; --n-menu-icon-color: {{VALUE}} !important;',
+					$scope . ' .elementor-widget-nav-menu .elementor-nav-menu--main .elementor-item, ' . $scope . ' .elementor-widget-nav-menu .elementor-nav-menu--main a, ' . $scope . ' .elementor-widget-n-menu .e-n-menu .e-n-menu-title-text' => 'color: {{VALUE}} !important;',
+					$scope . ' .elementor-widget-n-menu .e-n-menu' => '--n-menu-title-color-normal: {{VALUE}} !important; --n-menu-dropdown-indicator-color-normal: {{VALUE}} !important; --n-menu-icon-color: {{VALUE}} !important;',
 				],
 				'condition' => [
 					'venezia_enable_sticky_effects' => 'yes',
@@ -537,8 +542,8 @@ class Elementor_Controls {
 				'label'     => esc_html__( 'Menu Link Hover Color', 'venezia-sticky-header' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
-					'{{WRAPPER}}.venezia-header-scrolled .elementor-nav-menu .elementor-item:hover, {{WRAPPER}}.venezia-header-scrolled .elementor-nav-menu--main a:hover, {{WRAPPER}}.venezia-header-scrolled .e-n-menu .e-n-menu-title:hover .e-n-menu-title-text' => 'color: {{VALUE}} !important;',
-					'{{WRAPPER}}.venezia-header-scrolled .elementor-widget-n-menu' => '--n-menu-title-color-hover: {{VALUE}} !important; --n-menu-dropdown-indicator-color-hover: {{VALUE}} !important; --n-menu-icon-color-hover: {{VALUE}} !important;',
+					$scope . ' .elementor-widget-nav-menu .elementor-nav-menu--main .elementor-item:hover, ' . $scope . ' .elementor-widget-nav-menu .elementor-nav-menu--main a:hover, ' . $scope . ' .elementor-widget-n-menu .e-n-menu .e-n-menu-title:hover .e-n-menu-title-text' => 'color: {{VALUE}} !important;',
+					$scope . ' .elementor-widget-n-menu .e-n-menu' => '--n-menu-title-color-hover: {{VALUE}} !important; --n-menu-dropdown-indicator-color-hover: {{VALUE}} !important; --n-menu-icon-color-hover: {{VALUE}} !important;',
 				],
 				'condition' => [
 					'venezia_enable_sticky_effects' => 'yes',
@@ -553,8 +558,8 @@ class Elementor_Controls {
 				'label'     => esc_html__( 'Active Menu Link Color', 'venezia-sticky-header' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
-					'{{WRAPPER}}.venezia-header-scrolled .elementor-nav-menu .elementor-item.elementor-item-active, {{WRAPPER}}.venezia-header-scrolled .e-n-menu .e-n-menu-item.e-active .e-n-menu-title-text' => 'color: {{VALUE}} !important;',
-					'{{WRAPPER}}.venezia-header-scrolled .elementor-widget-n-menu' => '--n-menu-title-color-active: {{VALUE}} !important; --n-menu-dropdown-indicator-color-active: {{VALUE}} !important; --n-menu-icon-color-active: {{VALUE}} !important;',
+					$scope . ' .elementor-widget-nav-menu .elementor-nav-menu--main .elementor-item.elementor-item-active, ' . $scope . ' .elementor-widget-n-menu .e-n-menu .e-n-menu-item.e-active .e-n-menu-title-text' => 'color: {{VALUE}} !important;',
+					$scope . ' .elementor-widget-n-menu .e-n-menu' => '--n-menu-title-color-active: {{VALUE}} !important; --n-menu-dropdown-indicator-color-active: {{VALUE}} !important; --n-menu-icon-color-active: {{VALUE}} !important;',
 				],
 				'condition' => [
 					'venezia_enable_sticky_effects' => 'yes',
@@ -584,7 +589,7 @@ class Elementor_Controls {
 				'label'     => esc_html__( 'Mobile Menu Toggle Color (Hamburger)', 'venezia-sticky-header' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
-					'{{WRAPPER}}.venezia-header-scrolled .elementor-menu-toggle i, {{WRAPPER}}.venezia-header-scrolled .elementor-menu-toggle svg' => 'color: {{VALUE}} !important; fill: {{VALUE}} !important;',
+					$scope . ' .elementor-widget-nav-menu .elementor-menu-toggle i, ' . $scope . ' .elementor-widget-nav-menu .elementor-menu-toggle svg' => 'color: {{VALUE}} !important; fill: {{VALUE}} !important;',
 				],
 				'condition' => [
 					'venezia_enable_sticky_effects' => 'yes',
@@ -599,7 +604,7 @@ class Elementor_Controls {
 				'label'     => esc_html__( 'Dropdown Submenu Background', 'venezia-sticky-header' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
-					'{{WRAPPER}}.venezia-header-scrolled .elementor-nav-menu--dropdown, {{WRAPPER}}.venezia-header-scrolled .elementor-sub-item' => 'background-color: {{VALUE}} !important;',
+					$scope . ' .elementor-widget-nav-menu .elementor-nav-menu--dropdown, ' . $scope . ' .elementor-widget-nav-menu .elementor-sub-item' => 'background-color: {{VALUE}} !important;',
 				],
 				'condition' => [
 					'venezia_enable_sticky_effects' => 'yes',
@@ -614,7 +619,7 @@ class Elementor_Controls {
 				'label'     => esc_html__( 'Dropdown Submenu Text Color', 'venezia-sticky-header' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
-					'{{WRAPPER}}.venezia-header-scrolled .elementor-sub-item, {{WRAPPER}}.venezia-header-scrolled .elementor-nav-menu--dropdown a' => 'color: {{VALUE}} !important;',
+					$scope . ' .elementor-widget-nav-menu .elementor-sub-item, ' . $scope . ' .elementor-widget-nav-menu .elementor-nav-menu--dropdown a' => 'color: {{VALUE}} !important;',
 				],
 				'condition' => [
 					'venezia_enable_sticky_effects' => 'yes',
@@ -644,7 +649,7 @@ class Elementor_Controls {
 				'label'     => esc_html__( 'Button Text Color', 'venezia-sticky-header' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
-					'{{WRAPPER}}.venezia-header-scrolled .elementor-button, {{WRAPPER}}.venezia-header-scrolled .elementor-button .elementor-button-text' => 'color: {{VALUE}} !important;',
+					$scope . ' .elementor-widget-button .elementor-button, ' . $scope . ' .elementor-widget-button .elementor-button .elementor-button-text' => 'color: {{VALUE}} !important;',
 				],
 				'condition' => [
 					'venezia_enable_sticky_effects' => 'yes',
@@ -659,7 +664,7 @@ class Elementor_Controls {
 				'label'     => esc_html__( 'Button Background Color', 'venezia-sticky-header' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
-					'{{WRAPPER}}.venezia-header-scrolled .elementor-button' => 'background-color: {{VALUE}} !important;',
+					$scope . ' .elementor-widget-button .elementor-button' => 'background-color: {{VALUE}} !important;',
 				],
 				'condition' => [
 					'venezia_enable_sticky_effects' => 'yes',
@@ -674,7 +679,7 @@ class Elementor_Controls {
 				'label'     => esc_html__( 'Button Border Color', 'venezia-sticky-header' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
-					'{{WRAPPER}}.venezia-header-scrolled .elementor-button' => 'border-color: {{VALUE}} !important;',
+					$scope . ' .elementor-widget-button .elementor-button' => 'border-color: {{VALUE}} !important;',
 				],
 				'condition' => [
 					'venezia_enable_sticky_effects' => 'yes',
@@ -689,7 +694,7 @@ class Elementor_Controls {
 				'label'     => esc_html__( 'Button Hover Text Color', 'venezia-sticky-header' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
-					'{{WRAPPER}}.venezia-header-scrolled .elementor-button:hover, {{WRAPPER}}.venezia-header-scrolled .elementor-button:hover .elementor-button-text' => 'color: {{VALUE}} !important;',
+					$scope . ' .elementor-widget-button .elementor-button:hover, ' . $scope . ' .elementor-widget-button .elementor-button:hover .elementor-button-text' => 'color: {{VALUE}} !important;',
 				],
 				'condition' => [
 					'venezia_enable_sticky_effects' => 'yes',
@@ -704,7 +709,7 @@ class Elementor_Controls {
 				'label'     => esc_html__( 'Button Hover Background Color', 'venezia-sticky-header' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
-					'{{WRAPPER}}.venezia-header-scrolled .elementor-button:hover' => 'background-color: {{VALUE}} !important;',
+					$scope . ' .elementor-widget-button .elementor-button:hover' => 'background-color: {{VALUE}} !important;',
 				],
 				'condition' => [
 					'venezia_enable_sticky_effects' => 'yes',
@@ -719,7 +724,7 @@ class Elementor_Controls {
 				'label'     => esc_html__( 'Button Hover Border Color', 'venezia-sticky-header' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
-					'{{WRAPPER}}.venezia-header-scrolled .elementor-button:hover' => 'border-color: {{VALUE}} !important;',
+					$scope . ' .elementor-widget-button .elementor-button:hover' => 'border-color: {{VALUE}} !important;',
 				],
 				'condition' => [
 					'venezia_enable_sticky_effects' => 'yes',
@@ -749,10 +754,10 @@ class Elementor_Controls {
 				'label'     => esc_html__( 'Icon Color', 'venezia-sticky-header' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
-					'{{WRAPPER}}.venezia-header-scrolled .elementor-widget-icon .elementor-icon, {{WRAPPER}}.venezia-header-scrolled .elementor-widget-icon .elementor-icon i, {{WRAPPER}}.venezia-header-scrolled .elementor-widget-icon .elementor-icon svg, {{WRAPPER}}.venezia-header-scrolled .elementor-widget-icon .elementor-icon svg path, {{WRAPPER}}.venezia-header-scrolled .elementor-icon, {{WRAPPER}}.venezia-header-scrolled .elementor-icon i, {{WRAPPER}}.venezia-header-scrolled .elementor-icon svg, {{WRAPPER}}.venezia-header-scrolled .elementor-icon svg path, {{WRAPPER}}.venezia-header-scrolled .elementor-social-icon, {{WRAPPER}}.venezia-header-scrolled .elementor-widget-icon i' => 'color: {{VALUE}} !important; fill: {{VALUE}} !important; stroke: {{VALUE}} !important;',
-					'{{WRAPPER}}.venezia-header-scrolled .acodesign-wishlist-counter-link, {{WRAPPER}}.venezia-header-scrolled .acodesign-wishlist-counter-link svg, {{WRAPPER}}.venezia-header-scrolled .acodesign-wishlist-counter-link svg path' => 'color: {{VALUE}} !important; stroke: {{VALUE}} !important;',
-					'{{WRAPPER}}.venezia-header-scrolled .elementor-widget-woocommerce-menu-cart .elementor-button-icon svg, {{WRAPPER}}.venezia-header-scrolled .elementor-widget-woocommerce-menu-cart .elementor-button-icon svg path' => 'color: {{VALUE}} !important; fill: {{VALUE}} !important;',
-					'{{WRAPPER}}.venezia-header-scrolled .elementor-widget-woocommerce-menu-cart .woocommerce-Price-amount' => 'color: {{VALUE}} !important;',
+					$scope . ' .elementor-widget-icon .elementor-icon, ' . $scope . ' .elementor-widget-icon .elementor-icon i, ' . $scope . ' .elementor-widget-icon .elementor-icon svg, ' . $scope . ' .elementor-widget-icon .elementor-icon svg path, ' . $scope . ' .elementor-widget .elementor-icon, ' . $scope . ' .elementor-widget .elementor-icon i, ' . $scope . ' .elementor-widget .elementor-icon svg, ' . $scope . ' .elementor-widget .elementor-icon svg path, ' . $scope . ' .elementor-widget-social-icons .elementor-social-icon' => 'color: {{VALUE}} !important; fill: {{VALUE}} !important; stroke: {{VALUE}} !important;',
+					$scope . ' .acodesign-wishlist-counter-link, ' . $scope . ' .acodesign-wishlist-counter-link svg, ' . $scope . ' .acodesign-wishlist-counter-link svg path' => 'color: {{VALUE}} !important; stroke: {{VALUE}} !important;',
+					$scope . ' .elementor-widget-woocommerce-menu-cart .elementor-button-icon svg, ' . $scope . ' .elementor-widget-woocommerce-menu-cart .elementor-button-icon svg path' => 'color: {{VALUE}} !important; fill: {{VALUE}} !important;',
+					$scope . ' .elementor-widget-woocommerce-menu-cart .woocommerce-Price-amount' => 'color: {{VALUE}} !important;',
 				],
 				'condition' => [
 					'venezia_enable_sticky_effects' => 'yes',
@@ -767,10 +772,10 @@ class Elementor_Controls {
 				'label'     => esc_html__( 'Icon Hover Color', 'venezia-sticky-header' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
-					'{{WRAPPER}}.venezia-header-scrolled .elementor-widget-icon:hover .elementor-icon, {{WRAPPER}}.venezia-header-scrolled .elementor-widget-icon .elementor-icon:hover, {{WRAPPER}}.venezia-header-scrolled .elementor-widget-icon .elementor-icon:hover i, {{WRAPPER}}.venezia-header-scrolled .elementor-widget-icon .elementor-icon:hover svg, {{WRAPPER}}.venezia-header-scrolled .elementor-widget-icon .elementor-icon:hover svg path, {{WRAPPER}}.venezia-header-scrolled .elementor-icon:hover, {{WRAPPER}}.venezia-header-scrolled .elementor-icon:hover i, {{WRAPPER}}.venezia-header-scrolled .elementor-icon:hover svg, {{WRAPPER}}.venezia-header-scrolled .elementor-icon:hover svg path, {{WRAPPER}}.venezia-header-scrolled .elementor-social-icon:hover' => 'color: {{VALUE}} !important; fill: {{VALUE}} !important; stroke: {{VALUE}} !important;',
-					'{{WRAPPER}}.venezia-header-scrolled .acodesign-wishlist-counter-link:hover, {{WRAPPER}}.venezia-header-scrolled .acodesign-wishlist-counter-link:hover svg, {{WRAPPER}}.venezia-header-scrolled .acodesign-wishlist-counter-link:hover svg path' => 'color: {{VALUE}} !important; stroke: {{VALUE}} !important;',
-					'{{WRAPPER}}.venezia-header-scrolled .elementor-widget-woocommerce-menu-cart .elementor-menu-cart__toggle_button:hover .elementor-button-icon svg, {{WRAPPER}}.venezia-header-scrolled .elementor-widget-woocommerce-menu-cart .elementor-menu-cart__toggle_button:hover .elementor-button-icon svg path' => 'color: {{VALUE}} !important; fill: {{VALUE}} !important;',
-					'{{WRAPPER}}.venezia-header-scrolled .elementor-widget-woocommerce-menu-cart .elementor-menu-cart__toggle_button:hover .woocommerce-Price-amount' => 'color: {{VALUE}} !important;',
+					$scope . ' .elementor-widget-icon:hover .elementor-icon, ' . $scope . ' .elementor-widget-icon .elementor-icon:hover, ' . $scope . ' .elementor-widget-icon .elementor-icon:hover i, ' . $scope . ' .elementor-widget-icon .elementor-icon:hover svg, ' . $scope . ' .elementor-widget-icon .elementor-icon:hover svg path, ' . $scope . ' .elementor-widget .elementor-icon:hover, ' . $scope . ' .elementor-widget .elementor-icon:hover i, ' . $scope . ' .elementor-widget .elementor-icon:hover svg, ' . $scope . ' .elementor-widget .elementor-icon:hover svg path, ' . $scope . ' .elementor-widget-social-icons .elementor-social-icon:hover' => 'color: {{VALUE}} !important; fill: {{VALUE}} !important; stroke: {{VALUE}} !important;',
+					$scope . ' .acodesign-wishlist-counter-link:hover, ' . $scope . ' .acodesign-wishlist-counter-link:hover svg, ' . $scope . ' .acodesign-wishlist-counter-link:hover svg path' => 'color: {{VALUE}} !important; stroke: {{VALUE}} !important;',
+					$scope . ' .elementor-widget-woocommerce-menu-cart .elementor-menu-cart__toggle_button:hover .elementor-button-icon svg, ' . $scope . ' .elementor-widget-woocommerce-menu-cart .elementor-menu-cart__toggle_button:hover .elementor-button-icon svg path' => 'color: {{VALUE}} !important; fill: {{VALUE}} !important;',
+					$scope . ' .elementor-widget-woocommerce-menu-cart .elementor-menu-cart__toggle_button:hover .woocommerce-Price-amount' => 'color: {{VALUE}} !important;',
 				],
 				'condition' => [
 					'venezia_enable_sticky_effects' => 'yes',
@@ -785,7 +790,7 @@ class Elementor_Controls {
 				'label'     => esc_html__( 'Icon Background Color', 'venezia-sticky-header' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
-					'{{WRAPPER}}.venezia-header-scrolled .elementor-icon, {{WRAPPER}}.venezia-header-scrolled .elementor-social-icon' => 'background-color: {{VALUE}} !important;',
+					$scope . ' .elementor-icon, ' . $scope . ' .elementor-social-icon' => 'background-color: {{VALUE}} !important;',
 				],
 				'condition' => [
 					'venezia_enable_sticky_effects' => 'yes',
@@ -815,7 +820,7 @@ class Elementor_Controls {
 				'label'     => esc_html__( 'Headings & Text Color', 'venezia-sticky-header' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
-					'{{WRAPPER}}.venezia-header-scrolled .elementor-heading-title, {{WRAPPER}}.venezia-header-scrolled p, {{WRAPPER}}.venezia-header-scrolled span:not(.elementor-button-text):not(.elementor-screen-only), {{WRAPPER}}.venezia-header-scrolled .elementor-text-editor' => 'color: {{VALUE}} !important;',
+					$scope . ' .elementor-widget-heading .elementor-heading-title, ' . $scope . ' .elementor-widget-text-editor p, ' . $scope . ' .elementor-widget-text-editor span:not(.elementor-screen-only), ' . $scope . ' .elementor-widget-text-editor .elementor-text-editor' => 'color: {{VALUE}} !important;',
 				],
 				'condition' => [
 					'venezia_enable_sticky_effects' => 'yes',
@@ -830,7 +835,7 @@ class Elementor_Controls {
 				'label'     => esc_html__( 'General Links Color', 'venezia-sticky-header' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
-					'{{WRAPPER}}.venezia-header-scrolled a:not(.elementor-item):not(.elementor-button)' => 'color: {{VALUE}} !important;',
+					$scope . ' a:not(.elementor-item):not(.elementor-button)' => 'color: {{VALUE}} !important;',
 				],
 				'condition' => [
 					'venezia_enable_sticky_effects' => 'yes',

@@ -412,16 +412,22 @@
 			var offset = getIntAttribute(header, 'data-venezia-offset', 50);
 			var startOffset = getIntAttribute(header, 'data-venezia-start-offset', 0);
 			var altLogoUrl = header.getAttribute('data-venezia-logo-alt');
+			var hasLogoFilter = header.getAttribute('data-venezia-logo-filter') === 'yes';
 			var isMakeSticky = header.getAttribute('data-venezia-make-sticky') === 'yes';
 			var isHideOnScroll = header.getAttribute('data-venezia-hide-scroll') === 'yes';
 			var isTransparent = header.getAttribute('data-venezia-transparent') === 'yes' || header.classList.contains('venezia-transparent-header');
 
 			var logoImg = null;
-			if (altLogoUrl) {
+			if (altLogoUrl || hasLogoFilter) {
 				logoImg = getLogoImg(header);
 				if (logoImg) {
-					var preload = new Image();
-					preload.src = altLogoUrl;
+					if (hasLogoFilter) {
+						logoImg.classList.add('venezia-logo-filter');
+					}
+					if (altLogoUrl) {
+						var preload = new Image();
+						preload.src = altLogoUrl;
+					}
 				}
 			}
 
@@ -536,6 +542,10 @@
 
 		fakeEntry.logoImg = getLogoImg(headerElement);
 		fakeEntry.altLogoUrl = altLogoUrl || '';
+
+		if (fakeEntry.logoImg && headerElement.getAttribute('data-venezia-logo-filter') === 'yes') {
+			fakeEntry.logoImg.classList.add('venezia-logo-filter');
+		}
 
 		if (state) {
 			headerElement.classList.add('venezia-header-scrolled');

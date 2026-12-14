@@ -4,3 +4,5 @@ scratch/
 *.log
 *.zip
 node_modules/
+AGENTS.md
+docs/

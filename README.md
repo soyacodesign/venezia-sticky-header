@@ -18,15 +18,15 @@ Customize background colors, blur effects (glassmorphism), navigation menus, poi
 - **60fps Fluid Transitions**: Uses GPU-accelerated compositing (`transform`, `opacity`) and non-blocking passive scroll listeners with `requestAnimationFrame`.
 - **Transparent Header Support**: Effortlessly convert any header into an overlay transparent header that transitions smoothly to an opaque or colored background on scroll.
 - **Full Styling Controls on Scroll**:
-  - Background color, border radius, and box shadows.
+  - Background color, bottom border, and box shadows.
   - Backdrop blur / Glassmorphism effects.
   - Navigation menu text, hover, active, and dropdown colors.
   - Menu pointers (underlines, framed borders, and animations).
   - Button text, backgrounds, and hover states.
-  - Icons (Elementor icons, social icons, SVGs, WooCommerce cart, Wishlist).
+  - Icons (Elementor icons, social icons, SVGs, WooCommerce cart).
   - Logo switching (dark/light logo replacement on scroll).
 - **Elementor Native Integration**: Works with both Elementor Flexbox Containers and Legacy Sections. Fully responsive with mobile-specific triggers.
-- **Privacy & Lightweight**: Zero external trackers, zero bloat, vanilla JavaScript (~3 KB footprint).
+- **Privacy & Lightweight**: Zero external trackers, zero bloat, no jQuery on the frontend. About 20 KB of CSS + JS (≈5 KB gzipped).
 
 ---
 
@@ -51,8 +51,8 @@ Customize background colors, blur effects (glassmorphism), navigation menus, poi
 
 1. Open your Header template in **Elementor**.
 2. Select your header's parent **Container** (or Section).
-3. Navigate to **Advanced → Venezia Sticky Header**.
-4. Enable **Make Sticky on Scroll** and configure your desired scroll effects.
+3. Navigate to **Advanced → Venezia — Sticky Header Effects**.
+4. Turn on **Enable Scroll Effects** (keep **Sticky Header** enabled) and configure your desired scroll effects.
 5. Save your template.
 
 ---

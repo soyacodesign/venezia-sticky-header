@@ -559,7 +559,7 @@ class Elementor_Controls {
 				'label'     => esc_html__( 'Active Menu Link Color', 'venezia-sticky-header' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
-					$scope . ' .elementor-widget-nav-menu .elementor-nav-menu--main .elementor-item.elementor-item-active, ' . $scope . ' .elementor-widget-n-menu .e-n-menu .e-n-menu-item.e-active .e-n-menu-title-text' => 'color: {{VALUE}} !important;',
+					$scope . ' .elementor-widget-nav-menu .elementor-nav-menu--main .elementor-item.elementor-item-active, ' . $scope . ' .elementor-widget-n-menu .e-n-menu .e-n-menu-item.e-active .e-n-menu-title-text, ' . $scope . ' .elementor-widget-n-menu .e-n-menu .e-n-menu-title.e-current .e-n-menu-title-text' => 'color: {{VALUE}} !important;',
 					$scope . ' .elementor-widget-n-menu .e-n-menu' => '--n-menu-title-color-active: {{VALUE}} !important; --n-menu-dropdown-indicator-color-active: {{VALUE}} !important; --n-menu-icon-color-active: {{VALUE}} !important;',
 				],
 				'condition' => [
@@ -591,6 +591,8 @@ class Elementor_Controls {
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
 					$scope . ' .elementor-widget-nav-menu .elementor-menu-toggle i, ' . $scope . ' .elementor-widget-nav-menu .elementor-menu-toggle svg' => 'color: {{VALUE}} !important; fill: {{VALUE}} !important;',
+					$scope . ' .elementor-widget-n-menu .e-n-menu .e-n-menu-toggle, ' . $scope . ' .elementor-widget-n-menu .e-n-menu .e-n-menu-toggle .e-n-menu-toggle-icon, ' . $scope . ' .elementor-widget-n-menu .e-n-menu .e-n-menu-toggle .e-n-menu-toggle-icon svg, ' . $scope . ' .elementor-widget-n-menu .e-n-menu .e-n-menu-toggle .e-n-menu-toggle-icon i' => 'color: {{VALUE}} !important; fill: {{VALUE}} !important;',
+					$scope . ' .elementor-widget-n-menu .e-n-menu' => '--n-menu-toggle-icon-color: {{VALUE}} !important; --n-menu-toggle-icon-color-hover: {{VALUE}} !important; --n-menu-toggle-icon-color-active: {{VALUE}} !important;',
 				],
 				'condition' => [
 					'venezia_enable_sticky_effects' => 'yes',
@@ -606,6 +608,7 @@ class Elementor_Controls {
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
 					$scope . ' .elementor-widget-nav-menu .elementor-nav-menu--dropdown, ' . $scope . ' .elementor-widget-nav-menu .elementor-sub-item' => 'background-color: {{VALUE}} !important;',
+					$scope . ' .elementor-widget-n-menu .e-n-menu-content, ' . $scope . ' .elementor-widget-n-menu .e-n-menu-content > .e-con' => 'background-color: {{VALUE}} !important;',
 				],
 				'condition' => [
 					'venezia_enable_sticky_effects' => 'yes',
@@ -621,6 +624,7 @@ class Elementor_Controls {
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
 					$scope . ' .elementor-widget-nav-menu .elementor-sub-item, ' . $scope . ' .elementor-widget-nav-menu .elementor-nav-menu--dropdown a' => 'color: {{VALUE}} !important;',
+					$scope . ' .elementor-widget-n-menu .e-n-menu-content, ' . $scope . ' .elementor-widget-n-menu .e-n-menu-content .e-n-menu-title-text' => 'color: {{VALUE}} !important;',
 				],
 				'condition' => [
 					'venezia_enable_sticky_effects' => 'yes',
@@ -834,7 +838,7 @@ class Elementor_Controls {
 				'label'     => esc_html__( 'General Links Color', 'venezia-sticky-header' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
-					$scope . ' a:not(.elementor-item):not(.elementor-button)' => 'color: {{VALUE}} !important;',
+					$scope . ' a:not(.elementor-item):not(.elementor-button):not(.elementor-sub-item):not(.elementor-social-icon):not(.e-n-menu-title)' => 'color: {{VALUE}} !important;',
 				],
 				'condition' => [
 					'venezia_enable_sticky_effects' => 'yes',

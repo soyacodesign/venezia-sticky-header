@@ -33,7 +33,11 @@ class Assets {
 	}
 
 	/**
-	 * Enqueue frontend CSS & JS.
+	 * Enqueue frontend CSS and JS (JS is deferred).
+	 *
+	 * Conditional JS enqueue on render was discarded: Elementor's Element Cache
+	 * can serve cached element markup without firing before_render, leaving the
+	 * page without the script.
 	 */
 	public function enqueue_frontend_assets() {
 		wp_enqueue_style(
@@ -43,13 +47,28 @@ class Assets {
 			$this->get_asset_version( 'assets/css/frontend.css' )
 		);
 
-		wp_enqueue_script(
-			'venezia-sticky-header-frontend',
+		$this->register_frontend_script();
+		wp_enqueue_script( 'venezia-sticky-header-frontend' );
+	}
+
+	/**
+	 * Register the frontend script with the defer strategy.
+	 */
+	private function register_frontend_script() {
+		$handle = 'venezia-sticky-header-frontend';
+
+		if ( wp_script_is( $handle, 'registered' ) ) {
+			return;
+		}
+
+		wp_register_script(
+			$handle,
 			VENEZIA_URL . 'assets/js/frontend.js',
 			[],
 			$this->get_asset_version( 'assets/js/frontend.js' ),
 			true
 		);
+		wp_script_add_data( $handle, 'strategy', 'defer' );
 	}
 
 	/**

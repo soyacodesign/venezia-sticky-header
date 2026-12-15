@@ -54,6 +54,8 @@ When your sticky header transitions to a fixed position, Venezia dynamically man
 * Fix: Logo max height and SVG color now apply only to the resolved logo, never to images or SVGs inside menus, carts or off-canvas panels.
 * Fix: Hide-on-scroll no longer toggles on iOS rubber-band overscroll.
 * Fix: The editor preview now reflects the saved toggle when reopening the editor.
+* Tweak: Frontend script is deferred and the alternate logo preload waits for load/idle.
+* Tweak: Logo targeting no longer depends on server-rendered attributes, so it works with cached Elementor markup.
 
 = 0.0.3 =
 * Fix: The layout spacer now reserves the header's natural height, so shrinking the header on scroll no longer shifts page content (CLS).

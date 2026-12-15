@@ -82,22 +82,5 @@ class Frontend {
 		if ( $has_logo_filter ) {
 			$element->add_render_attribute( '_wrapper', 'data-venezia-logo-filter', 'yes' );
 		}
-
-		// Size/SVG controls also target only the resolved logo.
-		$has_logo_size = false;
-		$logo_size_keys = [ 'venezia_logo_max_height', 'venezia_logo_max_height_tablet', 'venezia_logo_max_height_mobile' ];
-		foreach ( $logo_size_keys as $logo_size_key ) {
-			if ( isset( $settings[ $logo_size_key ]['size'] ) && '' !== $settings[ $logo_size_key ]['size'] ) {
-				$has_logo_size = true;
-				break;
-			}
-		}
-
-		$has_logo_svg    = isset( $settings['venezia_logo_svg_color'] ) && '' !== $settings['venezia_logo_svg_color'];
-		$has_logo_target = $has_logo_filter || $has_logo_size || $has_logo_svg;
-
-		if ( $has_logo_target ) {
-			$element->add_render_attribute( '_wrapper', 'data-venezia-logo-target', 'yes' );
-		}
 	}
 }

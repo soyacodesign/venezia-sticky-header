@@ -153,12 +153,13 @@
 	}
 
 	/**
-	 * Re-measures the natural height, stripping temporary state classes while
-	 * measuring. Only used on init and resize, never inside the scroll loop.
+	 * Re-measures the natural height (and, optionally, the natural top position)
+	 * while temporary state classes are stripped. Only used on resize, never
+	 * inside the scroll loop.
 	 */
-	function refreshNaturalHeight(entry) {
+	function refreshNaturalHeight(entry, measureTop, currentScrollY) {
 		var header = entry.header;
-		var scrollY = window.pageYOffset || document.documentElement.scrollTop || 0;
+		var scrollY = typeof currentScrollY === 'number' ? currentScrollY : (window.pageYOffset || document.documentElement.scrollTop || 0);
 		var hadSticky = header.classList.contains('venezia-is-sticky');
 		var hadScrolled = header.classList.contains('venezia-header-scrolled');
 		var hadHidden = header.classList.contains('venezia-header-hidden');
@@ -170,6 +171,10 @@
 		header.classList.remove('venezia-transparent-header');
 
 		entry.naturalHeight = getReservedHeight(header);
+
+		if (measureTop) {
+			entry.initialTop = Math.round(header.getBoundingClientRect().top + scrollY);
+		}
 
 		if (hadTransparent) {
 			header.classList.add('venezia-transparent-header');
@@ -283,6 +288,35 @@
 		}
 
 		return null;
+	}
+
+	/**
+	 * Preloads the alternate logo after page load/idle so it does not compete
+	 * with LCP images on slow connections.
+	 */
+	function scheduleAltLogoPreload(url) {
+		if (!url) {
+			return;
+		}
+
+		var preload = function() {
+			var img = new Image();
+			img.src = url;
+		};
+
+		var afterLoad = function() {
+			if (typeof window.requestIdleCallback === 'function') {
+				window.requestIdleCallback(preload, { timeout: 3000 });
+			} else {
+				window.setTimeout(preload, 200);
+			}
+		};
+
+		if (document.readyState === 'complete') {
+			afterLoad();
+		} else {
+			window.addEventListener('load', afterLoad, { passive: true });
+		}
 	}
 
 	/**
@@ -477,32 +511,25 @@
 			var startOffset = getIntAttribute(header, 'data-venezia-start-offset', 0);
 			var altLogoUrl = header.getAttribute('data-venezia-logo-alt');
 			var hasLogoFilter = header.getAttribute('data-venezia-logo-filter') === 'yes';
-			var hasLogoTarget = header.getAttribute('data-venezia-logo-target') === 'yes' || hasLogoFilter;
 			var isMakeSticky = header.getAttribute('data-venezia-make-sticky') === 'yes';
 			var isHideOnScroll = header.getAttribute('data-venezia-hide-scroll') === 'yes';
 			var isTransparent = header.getAttribute('data-venezia-transparent') === 'yes' || header.classList.contains('venezia-transparent-header');
 
-			var logoImg = null;
-			if (altLogoUrl || hasLogoTarget) {
-				logoImg = getLogoImg(header);
-				if (logoImg) {
-					if (hasLogoTarget) {
-						logoImg.classList.add('venezia-logo-target');
-					}
-					if (hasLogoFilter) {
-						logoImg.classList.add('venezia-logo-filter');
-					}
-					if (altLogoUrl) {
-						var preload = new Image();
-						preload.src = altLogoUrl;
-					}
+			// Always tag the resolved logo: CSS rules only exist when the matching
+			// logo controls are set, and this keeps working with cached markup.
+			var logoImg = getLogoImg(header);
+			if (logoImg) {
+				logoImg.classList.add('venezia-logo-target');
+				if (hasLogoFilter) {
+					logoImg.classList.add('venezia-logo-filter');
 				}
-				if (hasLogoTarget) {
-					var logoSvg = getLogoSvg(header);
-					if (logoSvg) {
-						logoSvg.classList.add('venezia-logo-target');
-					}
-				}
+			}
+			var logoSvg = getLogoSvg(header);
+			if (logoSvg) {
+				logoSvg.classList.add('venezia-logo-target');
+			}
+			if (altLogoUrl) {
+				scheduleAltLogoPreload(altLogoUrl);
 			}
 
 			var currentScrollY = window.pageYOffset || document.documentElement.scrollTop || 0;
@@ -565,22 +592,18 @@
 			var viewportDevice = getViewportDevice();
 			for (var i = 0; i < registeredHeaders.length; i++) {
 				var entry = registeredHeaders[i];
+				var wasSticky = entry.isStickyActive;
 
-				refreshNaturalHeight(entry);
+				// One pass: natural height and, when not sticky, natural initial top.
+				refreshNaturalHeight(entry, !wasSticky, currentScrollY);
 
-				if (!entry.isStickyActive) {
-					if (entry.isTransparent) {
-						entry.header.classList.remove('venezia-transparent-header');
-						entry.initialTop = Math.round(entry.header.getBoundingClientRect().top + currentScrollY);
-						entry.header.classList.add('venezia-transparent-header');
-						entry.header.style.setProperty('--venezia-transparent-top', entry.initialTop + 'px');
-					} else {
-						var rect = entry.header.getBoundingClientRect();
-						entry.initialTop = Math.round(rect.top + currentScrollY);
+				if (wasSticky) {
+					if (entry.spacer) {
+						var spacerRect = entry.spacer.getBoundingClientRect();
+						entry.initialTop = Math.round(spacerRect.top + currentScrollY);
 					}
-				} else if (entry.spacer) {
-					var spacerRect = entry.spacer.getBoundingClientRect();
-					entry.initialTop = Math.round(spacerRect.top + currentScrollY);
+				} else if (entry.isTransparent) {
+					entry.header.style.setProperty('--venezia-transparent-top', entry.initialTop + 'px');
 				}
 
 				// Re-evaluate device state immediately (no need to wait for scroll).
@@ -622,21 +645,17 @@
 		fakeEntry.altLogoUrl = altLogoUrl || '';
 
 		var hasLogoFilterAttr = headerElement.getAttribute('data-venezia-logo-filter') === 'yes';
-		var hasLogoTargetAttr = headerElement.getAttribute('data-venezia-logo-target') === 'yes' || hasLogoFilterAttr;
-		var useLogoTarget = !!hasLogoControls || hasLogoTargetAttr;
 		var useLogoFilter = !!hasLogoControls || hasLogoFilterAttr;
 
-		if (fakeEntry.logoImg && useLogoTarget) {
+		if (fakeEntry.logoImg) {
 			fakeEntry.logoImg.classList.add('venezia-logo-target');
 		}
 		if (fakeEntry.logoImg && useLogoFilter) {
 			fakeEntry.logoImg.classList.add('venezia-logo-filter');
 		}
-		if (useLogoTarget) {
-			var previewSvg = getLogoSvg(headerElement);
-			if (previewSvg) {
-				previewSvg.classList.add('venezia-logo-target');
-			}
+		var previewSvg = getLogoSvg(headerElement);
+		if (previewSvg) {
+			previewSvg.classList.add('venezia-logo-target');
 		}
 
 		if (state) {

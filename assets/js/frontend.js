@@ -408,10 +408,29 @@
 	}
 
 	/**
+	 * Current scroll position clamped to the document range: iOS Safari can
+	 * report negative values or values past the bottom while rubber-banding.
+	 */
+	function getClampedScrollY() {
+		var y = window.pageYOffset || document.documentElement.scrollTop || 0;
+		var doc = document.documentElement;
+		var body = document.body;
+		var max = Math.max(doc.scrollHeight || 0, body ? (body.scrollHeight || 0) : 0) - window.innerHeight;
+
+		if (y < 0) {
+			return 0;
+		}
+		if (max > 0 && y > max) {
+			return max;
+		}
+		return y;
+	}
+
+	/**
 	 * Centralized scroll loop running via rAF (T2.1).
 	 */
 	function onScrollFrame() {
-		var currentScrollY = window.pageYOffset || document.documentElement.scrollTop || 0;
+		var currentScrollY = getClampedScrollY();
 		var scrollDiff = currentScrollY - lastScrollY;
 		var viewportDevice = getViewportDevice();
 

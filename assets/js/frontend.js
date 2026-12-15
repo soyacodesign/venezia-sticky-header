@@ -313,9 +313,12 @@
 		var isMakeSticky = entry.isMakeSticky;
 		var isHideOnScroll = entry.isHideOnScroll;
 		var isDisabled = header.classList.contains('venezia-off-' + viewportDevice);
+		// Elementor Pro Sticky already fixes the header and reserves space with its
+		// own clone: never double-position it, keep only the scroll style effects.
+		var usesElementorSticky = header.classList.contains('elementor-sticky');
 
 		// 1. Sticky position & spacer (F3 start offset & T1.2 CLS)
-		if (isMakeSticky && !isDisabled) {
+		if (isMakeSticky && !isDisabled && !usesElementorSticky) {
 			var triggerPoint = entry.initialTop + startOffset;
 			var shouldBeSticky = currentScrollY > triggerPoint;
 			if (shouldBeSticky !== entry.isStickyActive) {
@@ -408,6 +411,12 @@
 				return;
 			}
 			header._veneziaRegistered = true;
+
+			// Elementor's sticky clone duplicates the header markup and its classes:
+			// registering it would pin the placeholder and add a second spacer.
+			if (header.classList.contains('elementor-sticky__spacer')) {
+				return;
+			}
 
 			var offset = getIntAttribute(header, 'data-venezia-offset', 50);
 			var startOffset = getIntAttribute(header, 'data-venezia-start-offset', 0);

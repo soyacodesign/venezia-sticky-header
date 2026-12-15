@@ -474,7 +474,7 @@ class Elementor_Controls {
 				'label'     => esc_html__( 'Logo Color (SVG Fill / Text)', 'venezia-sticky-header' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
-					$scope . ' .elementor-widget-theme-site-logo svg path, ' . $scope . ' .elementor-widget-image svg path, ' . $scope . ' .elementor-widget-theme-site-logo svg, ' . $scope . ' .elementor-widget-image svg' => 'fill: {{VALUE}} !important; color: {{VALUE}} !important;',
+					$scope . ' svg.venezia-logo-target path, ' . $scope . ' svg.venezia-logo-target' => 'fill: {{VALUE}} !important; color: {{VALUE}} !important;',
 				],
 				'condition' => [
 					'venezia_enable_sticky_effects' => 'yes',
@@ -497,7 +497,7 @@ class Elementor_Controls {
 					],
 				],
 				'selectors'  => [
-					$scope . ' .elementor-widget-theme-site-logo img, ' . $scope . ' .elementor-widget-image img, ' . $scope . ' .elementor-widget-theme-site-logo svg, ' . $scope . ' .elementor-widget-image svg' => 'max-height: {{SIZE}}{{UNIT}} !important; width: auto !important;',
+					$scope . ' .venezia-logo-target' => 'max-height: {{SIZE}}{{UNIT}} !important; width: auto !important;',
 				],
 				'condition'  => [
 					'venezia_enable_sticky_effects' => 'yes',

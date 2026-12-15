@@ -253,6 +253,39 @@
 	}
 
 	/**
+	 * Find an inline SVG logo using the same priority and menu exclusions.
+	 */
+	function getLogoSvg(scope) {
+		if (!scope) {
+			return null;
+		}
+
+		var svg = scope.querySelector('.elementor-widget-theme-site-logo svg');
+		if (svg) {
+			return svg;
+		}
+
+		svg = scope.querySelector('a.custom-logo-link svg, svg.custom-logo');
+		if (svg) {
+			return svg;
+		}
+
+		var candidates = scope.querySelectorAll('.elementor-widget-image svg');
+		for (var i = 0; i < candidates.length; i++) {
+			var candidate = candidates[i];
+			if (typeof candidate.closest === 'function') {
+				if (!candidate.closest('.e-n-menu, .elementor-widget-n-menu, .elementor-nav-menu, .elementor-nav-menu--dropdown, .elementor-menu-cart, .e-off-canvas')) {
+					return candidate;
+				}
+			} else {
+				return candidate;
+			}
+		}
+
+		return null;
+	}
+
+	/**
 	 * Toggle logo swap smoothly with data attributes.
 	 */
 	function setLogoState(entry, isScrolled) {
@@ -425,20 +458,30 @@
 			var startOffset = getIntAttribute(header, 'data-venezia-start-offset', 0);
 			var altLogoUrl = header.getAttribute('data-venezia-logo-alt');
 			var hasLogoFilter = header.getAttribute('data-venezia-logo-filter') === 'yes';
+			var hasLogoTarget = header.getAttribute('data-venezia-logo-target') === 'yes' || hasLogoFilter;
 			var isMakeSticky = header.getAttribute('data-venezia-make-sticky') === 'yes';
 			var isHideOnScroll = header.getAttribute('data-venezia-hide-scroll') === 'yes';
 			var isTransparent = header.getAttribute('data-venezia-transparent') === 'yes' || header.classList.contains('venezia-transparent-header');
 
 			var logoImg = null;
-			if (altLogoUrl || hasLogoFilter) {
+			if (altLogoUrl || hasLogoTarget) {
 				logoImg = getLogoImg(header);
 				if (logoImg) {
+					if (hasLogoTarget) {
+						logoImg.classList.add('venezia-logo-target');
+					}
 					if (hasLogoFilter) {
 						logoImg.classList.add('venezia-logo-filter');
 					}
 					if (altLogoUrl) {
 						var preload = new Image();
 						preload.src = altLogoUrl;
+					}
+				}
+				if (hasLogoTarget) {
+					var logoSvg = getLogoSvg(header);
+					if (logoSvg) {
+						logoSvg.classList.add('venezia-logo-target');
 					}
 				}
 			}
@@ -537,7 +580,7 @@
 	 */
 	window.Venezia = window.Venezia || {};
 	window.Venezia.getLogoImg = getLogoImg;
-	window.Venezia.preview = function(headerElement, state, altLogoUrl, hasLogoFilter) {
+	window.Venezia.preview = function(headerElement, state, altLogoUrl, hasLogoControls) {
 		if (!headerElement) {
 			return;
 		}
@@ -559,8 +602,22 @@
 		fakeEntry.logoImg = getLogoImg(headerElement);
 		fakeEntry.altLogoUrl = altLogoUrl || '';
 
-		if (fakeEntry.logoImg && (hasLogoFilter || headerElement.getAttribute('data-venezia-logo-filter') === 'yes')) {
+		var hasLogoFilterAttr = headerElement.getAttribute('data-venezia-logo-filter') === 'yes';
+		var hasLogoTargetAttr = headerElement.getAttribute('data-venezia-logo-target') === 'yes' || hasLogoFilterAttr;
+		var useLogoTarget = !!hasLogoControls || hasLogoTargetAttr;
+		var useLogoFilter = !!hasLogoControls || hasLogoFilterAttr;
+
+		if (fakeEntry.logoImg && useLogoTarget) {
+			fakeEntry.logoImg.classList.add('venezia-logo-target');
+		}
+		if (fakeEntry.logoImg && useLogoFilter) {
 			fakeEntry.logoImg.classList.add('venezia-logo-filter');
+		}
+		if (useLogoTarget) {
+			var previewSvg = getLogoSvg(headerElement);
+			if (previewSvg) {
+				previewSvg.classList.add('venezia-logo-target');
+			}
 		}
 
 		if (state) {

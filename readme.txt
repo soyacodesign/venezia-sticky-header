@@ -51,6 +51,7 @@ When your sticky header transitions to a fixed position, Venezia dynamically man
 = 0.0.4 =
 * Fix: Mega Menu (Elementor Pro) toggle and dropdown controls now apply on scroll.
 * Fix: General Links Color no longer overrides dropdown submenu text, social icons or Mega Menu titles.
+* Fix: Logo max height and SVG color now apply only to the resolved logo, never to images or SVGs inside menus, carts or off-canvas panels.
 
 = 0.0.3 =
 * Fix: The layout spacer now reserves the header's natural height, so shrinking the header on scroll no longer shifts page content (CLS).

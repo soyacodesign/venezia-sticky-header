@@ -784,6 +784,13 @@ class Elementor_Controls {
 		$icon_extra       = apply_filters( 'venezia_icon_selectors', '', $scope, 'normal' );
 		$icon_hover_extra = apply_filters( 'venezia_icon_selectors', '', $scope, 'hover' );
 
+		if ( ! is_string( $icon_extra ) ) {
+			$icon_extra = '';
+		}
+		if ( ! is_string( $icon_hover_extra ) ) {
+			$icon_hover_extra = '';
+		}
+
 		// Normal icon color.
 		$element->add_control(
 			'venezia_icon_color',

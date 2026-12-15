@@ -11,6 +11,20 @@ if ( ! defined( 'ABSPATH' ) ) {
 class Assets {
 
 	/**
+	 * Whether the breakpoint inline style was already added.
+	 *
+	 * @var bool
+	 */
+	private $breakpoint_style_added = false;
+
+	/**
+	 * Whether the breakpoint inline script was already added.
+	 *
+	 * @var bool
+	 */
+	private $breakpoint_script_added = false;
+
+	/**
 	 * Constructor.
 	 */
 	public function __construct() {
@@ -50,7 +64,31 @@ class Assets {
 		$this->register_frontend_script();
 		wp_enqueue_script( 'venezia-sticky-header-frontend' );
 
+		$this->add_breakpoint_style();
+		$this->add_breakpoint_script();
+	}
+
+	/**
+	 * Adds the per-device disabling CSS once per request.
+	 */
+	private function add_breakpoint_style() {
+		if ( $this->breakpoint_style_added ) {
+			return;
+		}
+		$this->breakpoint_style_added = true;
+
 		wp_add_inline_style( 'venezia-sticky-header-frontend', $this->get_device_css() );
+	}
+
+	/**
+	 * Adds the localized breakpoints once per request.
+	 */
+	private function add_breakpoint_script() {
+		if ( $this->breakpoint_script_added ) {
+			return;
+		}
+		$this->breakpoint_script_added = true;
+
 		wp_add_inline_script(
 			'venezia-sticky-header-frontend',
 			'window.veneziaBreakpoints = ' . wp_json_encode( $this->get_breakpoints() ) . ';',
@@ -148,25 +186,16 @@ class Assets {
 			[],
 			$this->get_asset_version( 'assets/css/frontend.css' )
 		);
-		wp_add_inline_style( 'venezia-sticky-header-frontend', $this->get_device_css() );
+		$this->add_breakpoint_style();
 	}
 
 	/**
 	 * Enqueue preview scripts inside the iframe.
 	 */
 	public function enqueue_preview_scripts() {
-		wp_enqueue_script(
-			'venezia-sticky-header-frontend',
-			VENEZIA_URL . 'assets/js/frontend.js',
-			[],
-			$this->get_asset_version( 'assets/js/frontend.js' ),
-			true
-		);
-		wp_add_inline_script(
-			'venezia-sticky-header-frontend',
-			'window.veneziaBreakpoints = ' . wp_json_encode( $this->get_breakpoints() ) . ';',
-			'before'
-		);
+		$this->register_frontend_script();
+		wp_enqueue_script( 'venezia-sticky-header-frontend' );
+		$this->add_breakpoint_script();
 	}
 
 	/**

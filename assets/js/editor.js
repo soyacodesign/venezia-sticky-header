@@ -38,9 +38,16 @@
 
 			var isPreviewOn = settings.venezia_enable_sticky_effects === 'yes' && settings.venezia_preview_sticky === 'yes';
 
+			// Editor previews do not carry server-side render attributes, so derive
+			// the logo filter flag from the settings model instead.
+			var logoInvert = settings.venezia_logo_invert || {};
+			var logoBrightness = settings.venezia_logo_brightness || {};
+			var hasLogoFilter = (logoInvert.size !== undefined && logoInvert.size !== '') ||
+				(logoBrightness.size !== undefined && logoBrightness.size !== '');
+
 			// Delegate to the frontend public API when available (T3.4).
 			if (iframeWin.Venezia && typeof iframeWin.Venezia.preview === 'function') {
-				iframeWin.Venezia.preview(headerEl, isPreviewOn, altLogoUrl);
+				iframeWin.Venezia.preview(headerEl, isPreviewOn, altLogoUrl, hasLogoFilter);
 			} else {
 				var getFallbackLogo = function() {
 					if (iframeWin.Venezia && typeof iframeWin.Venezia.getLogoImg === 'function') {

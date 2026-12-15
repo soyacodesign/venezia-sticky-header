@@ -531,7 +531,7 @@
 	 */
 	window.Venezia = window.Venezia || {};
 	window.Venezia.getLogoImg = getLogoImg;
-	window.Venezia.preview = function(headerElement, state, altLogoUrl) {
+	window.Venezia.preview = function(headerElement, state, altLogoUrl, hasLogoFilter) {
 		if (!headerElement) {
 			return;
 		}
@@ -544,7 +544,8 @@
 				header: headerElement,
 				logoImg: null,
 				altLogoUrl: '',
-				logoTimer: null
+				logoTimer: null,
+				addedBaseClass: false
 			};
 			headerElement._veneziaPreviewEntry = fakeEntry;
 		}
@@ -552,16 +553,26 @@
 		fakeEntry.logoImg = getLogoImg(headerElement);
 		fakeEntry.altLogoUrl = altLogoUrl || '';
 
-		if (fakeEntry.logoImg && headerElement.getAttribute('data-venezia-logo-filter') === 'yes') {
+		if (fakeEntry.logoImg && (hasLogoFilter || headerElement.getAttribute('data-venezia-logo-filter') === 'yes')) {
 			fakeEntry.logoImg.classList.add('venezia-logo-filter');
 		}
 
 		if (state) {
+			// Elementor's editor re-renders containers without the server-side render
+			// attributes, so add the base class here to let scrolled rules match.
+			if (!headerElement.classList.contains('venezia-sticky-header')) {
+				headerElement.classList.add('venezia-sticky-header');
+				fakeEntry.addedBaseClass = true;
+			}
 			headerElement.classList.add('venezia-header-scrolled');
 			setLogoState(fakeEntry, true);
 		} else {
 			headerElement.classList.remove('venezia-header-scrolled');
 			headerElement.classList.remove('venezia-header-hidden');
+			if (fakeEntry.addedBaseClass) {
+				headerElement.classList.remove('venezia-sticky-header');
+				fakeEntry.addedBaseClass = false;
+			}
 			setLogoState(fakeEntry, false);
 		}
 	};

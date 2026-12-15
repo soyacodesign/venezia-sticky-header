@@ -10,6 +10,10 @@
 
 Customize background colors, blur effects (glassmorphism), navigation menus, pointers, buttons, icons, and logo transitions on scroll — without writing custom CSS or JavaScript.
 
+## Preview
+
+![Venezia Sticky Header before and after scroll](.github/assets/header-preview.jpg)
+
 ---
 
 ## Key Features

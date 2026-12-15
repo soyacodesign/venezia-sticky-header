@@ -391,6 +391,9 @@
 	}
 
 	function requestTick() {
+		if (!registeredHeaders.length) {
+			return;
+		}
 		if (!ticking) {
 			window.requestAnimationFrame(onScrollFrame);
 			ticking = true;
@@ -489,6 +492,9 @@
 	 */
 	var resizeTimeout = null;
 	function onWindowResize() {
+		if (!registeredHeaders.length) {
+			return;
+		}
 		if (resizeTimeout) {
 			clearTimeout(resizeTimeout);
 		}
@@ -588,12 +594,18 @@
 	}
 
 	/**
-	 * Registers the per-element hook once the Elementor frontend API exists.
+	 * Registers the per-element hooks once the Elementor frontend API exists.
+	 * Only containers and sections can host Venezia controls, so listening to
+	 * element_ready/global would rescan the DOM for every widget on the page.
 	 */
+	var hooksBound = false;
 	function bindElementorHooks() {
-		if (window.elementorFrontend && window.elementorFrontend.hooks) {
-			window.elementorFrontend.hooks.addAction('frontend/element_ready/global', initVeneziaHeaders);
+		if (hooksBound || !window.elementorFrontend || !window.elementorFrontend.hooks) {
+			return;
 		}
+		window.elementorFrontend.hooks.addAction('frontend/element_ready/container', initVeneziaHeaders);
+		window.elementorFrontend.hooks.addAction('frontend/element_ready/section', initVeneziaHeaders);
+		hooksBound = true;
 	}
 
 	function onElementorFrontendInit() {

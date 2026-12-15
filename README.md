@@ -26,7 +26,7 @@ Customize background colors, blur effects (glassmorphism), navigation menus, poi
   - Icons (Elementor icons, social icons, SVGs, WooCommerce cart).
   - Logo switching (dark/light logo replacement on scroll).
 - **Elementor Native Integration**: Works with both Elementor Flexbox Containers and Legacy Sections. Fully responsive with mobile-specific triggers.
-- **Privacy & Lightweight**: Zero external trackers, zero bloat, no jQuery on the frontend. About 20 KB of CSS + JS (≈5 KB gzipped).
+- **Privacy & Lightweight**: Zero external trackers, zero bloat, no jQuery on the frontend. About 25 KB of frontend CSS + JS (≈7 KB gzipped), or ~29 KB (≈8 KB gzipped) including the Elementor editor assets.
 
 ---
 

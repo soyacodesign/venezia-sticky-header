@@ -6,6 +6,7 @@ Tested up to: 6.8
 Requires PHP: 7.4
 Stable tag: 0.0.3
 License: GPLv2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Donate link: https://acodesign.dev/
 
 Customize background colors, navigation menus, buttons, icons, and logo transitions on scroll for sticky headers directly from Elementor.
@@ -57,6 +58,8 @@ When your sticky header transitions to a fixed position, Venezia dynamically man
 * Fix: Logo invert and brightness can be combined.
 * Fix: The admin bar no longer leaves a gap on screens up to 600px.
 * Fix: Sticky padding and minimum height no longer cause a layout jump.
+* Fix: Coexists with Elementor Pro Sticky instead of pinning the header twice.
+* Fix: The editor preview now applies the scrolled styles inside Elementor.
 * Tweak: Removed a private selector hardcoded in the stylesheet.
 
 = 0.0.2 =

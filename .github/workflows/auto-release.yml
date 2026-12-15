@@ -15,6 +15,7 @@ jobs:
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           fetch-depth: 0
+          persist-credentials: false
 
       - name: Build Plugin ZIP
         run: |
@@ -22,7 +23,7 @@ jobs:
           rsync -a --exclude-from='.distignore' ./ /tmp/venezia-sticky-header/
           cd /tmp
           zip -r venezia-sticky-header.zip venezia-sticky-header
-          mv venezia-sticky-header.zip ${{ github.workspace }}/
+          mv venezia-sticky-header.zip "$GITHUB_WORKSPACE/"
 
       - name: Generate Release Notes
         run: |

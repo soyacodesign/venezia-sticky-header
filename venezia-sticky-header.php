@@ -3,7 +3,7 @@
  * Plugin Name: Venezia — Sticky Header Effects for Elementor
  * Plugin URI: https://acodesign.dev/
  * Description: Customize background colors, navigation menus, buttons, icons, and logo transitions on scroll for sticky headers directly from Elementor.
- * Version: 0.0.3
+ * Version: 0.0.4
  * Author: ACO Dev
  * Author URI: https://acodesign.dev/
  * Text Domain: venezia-sticky-header
@@ -21,7 +21,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'VENEZIA_VERSION', '0.0.3' );
+define( 'VENEZIA_VERSION', '0.0.4' );
 define( 'VENEZIA_FILE', __FILE__ );
 define( 'VENEZIA_PATH', plugin_dir_path( __FILE__ ) );
 define( 'VENEZIA_URL', plugin_dir_url( __FILE__ ) );

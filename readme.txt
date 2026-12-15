@@ -4,7 +4,7 @@ Tags: elementor, sticky header, header scroll, logo switcher, header colors
 Requires at least: 5.8
 Tested up to: 6.8
 Requires PHP: 7.4
-Stable tag: 0.0.3
+Stable tag: 0.0.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Donate link: https://acodesign.dev/
@@ -47,6 +47,10 @@ No, it works seamlessly with both Elementor Free and Elementor Pro.
 When your sticky header transitions to a fixed position, Venezia dynamically manages layout spacing to ensure the rest of your page never jumps (CLS = 0).
 
 == Changelog ==
+
+= 0.0.4 =
+* Fix: Mega Menu (Elementor Pro) toggle and dropdown controls now apply on scroll.
+* Fix: General Links Color no longer overrides dropdown submenu text, social icons or Mega Menu titles.
 
 = 0.0.3 =
 * Fix: The layout spacer now reserves the header's natural height, so shrinking the header on scroll no longer shifts page content (CLS).

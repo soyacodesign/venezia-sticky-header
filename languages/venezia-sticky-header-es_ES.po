@@ -3,7 +3,7 @@
 # This file is distributed under the same license as the Venezia — Sticky Header Effects for Elementor plugin.
 msgid ""
 msgstr ""
-"Project-Id-Version: Venezia — Sticky Header Effects for Elementor 0.0.3\n"
+"Project-Id-Version: Venezia — Sticky Header Effects for Elementor 0.0.4\n"
 "Report-Msgid-Bugs-To: https://acodesign.dev/\n"
 "Last-Translator: ACO Dev <dev@acodesign.dev>\n"
 "Language-Team: Spanish (Spain) <es@li.org>\n"

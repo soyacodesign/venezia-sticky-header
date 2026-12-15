@@ -9,10 +9,21 @@
 	var ticking = false;
 	var lastScrollY = window.pageYOffset || document.documentElement.scrollTop || 0;
 
-	// Must stay in sync with the device media queries in frontend.css.
-	var MQ_DESKTOP = window.matchMedia ? window.matchMedia('(min-width: 1025px)') : null;
-	var MQ_TABLET = window.matchMedia ? window.matchMedia('(min-width: 768px) and (max-width: 1024px)') : null;
-	var MQ_MOBILE = window.matchMedia ? window.matchMedia('(max-width: 767px)') : null;
+	// Breakpoints are localized from Elementor's breakpoint manager (with the
+	// standard defaults as fallback). The matching CSS rules are also generated
+	// from the same values in includes/class-assets.php.
+	var veneziaBreakpoints = (window.veneziaBreakpoints && typeof window.veneziaBreakpoints === 'object') ? window.veneziaBreakpoints : null;
+	var BP_MOBILE_MAX = veneziaBreakpoints ? (parseInt(veneziaBreakpoints.mobile, 10) || 767) : 767;
+	var BP_TABLET_MAX = veneziaBreakpoints ? (parseInt(veneziaBreakpoints.tablet, 10) || 1024) : 1024;
+	if (BP_TABLET_MAX <= BP_MOBILE_MAX) {
+		BP_TABLET_MAX = BP_MOBILE_MAX + 1;
+	}
+	var BP_TABLET_MIN = BP_MOBILE_MAX + 1;
+	var BP_DESKTOP_MIN = BP_TABLET_MAX + 1;
+
+	var MQ_DESKTOP = window.matchMedia ? window.matchMedia('(min-width: ' + BP_DESKTOP_MIN + 'px)') : null;
+	var MQ_TABLET = window.matchMedia ? window.matchMedia('(min-width: ' + BP_TABLET_MIN + 'px) and (max-width: ' + BP_TABLET_MAX + 'px)') : null;
+	var MQ_MOBILE = window.matchMedia ? window.matchMedia('(max-width: ' + BP_MOBILE_MAX + 'px)') : null;
 
 	/**
 	 * Resolves the active Elementor breakpoint (desktop, tablet or mobile).
@@ -29,10 +40,10 @@
 		}
 
 		var width = window.innerWidth || document.documentElement.clientWidth || 0;
-		if (width >= 1025) {
+		if (width >= BP_DESKTOP_MIN) {
 			return 'desktop';
 		}
-		if (width >= 768) {
+		if (width >= BP_TABLET_MIN) {
 			return 'tablet';
 		}
 		return 'mobile';

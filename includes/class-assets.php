@@ -49,6 +49,73 @@ class Assets {
 
 		$this->register_frontend_script();
 		wp_enqueue_script( 'venezia-sticky-header-frontend' );
+
+		wp_add_inline_style( 'venezia-sticky-header-frontend', $this->get_device_css() );
+		wp_add_inline_script(
+			'venezia-sticky-header-frontend',
+			'window.veneziaBreakpoints = ' . wp_json_encode( $this->get_breakpoints() ) . ';',
+			'before'
+		);
+	}
+
+	/**
+	 * Reads Elementor's mobile/tablet breakpoints with the standard values as
+	 * fallback.
+	 *
+	 * @return array{mobile:int,tablet:int}
+	 */
+	private function get_breakpoints() {
+		$mobile = 767;
+		$tablet = 1024;
+
+		if ( did_action( 'elementor/loaded' ) && isset( \Elementor\Plugin::$instance->breakpoints ) ) {
+			$breakpoints = \Elementor\Plugin::$instance->breakpoints->get_breakpoints();
+
+			if ( isset( $breakpoints['mobile'] ) && is_object( $breakpoints['mobile'] ) && method_exists( $breakpoints['mobile'], 'get_value' ) ) {
+				$value = (int) $breakpoints['mobile']->get_value();
+				if ( $value > 0 ) {
+					$mobile = $value;
+				}
+			}
+
+			if ( isset( $breakpoints['tablet'] ) && is_object( $breakpoints['tablet'] ) && method_exists( $breakpoints['tablet'], 'get_value' ) ) {
+				$value = (int) $breakpoints['tablet']->get_value();
+				if ( $value > 0 ) {
+					$tablet = $value;
+				}
+			}
+		}
+
+		if ( $tablet <= $mobile ) {
+			$tablet = $mobile + 1;
+		}
+
+		return [
+			'mobile' => $mobile,
+			'tablet' => $tablet,
+		];
+	}
+
+	/**
+	 * Builds the per-device disabling CSS from Elementor's breakpoints.
+	 */
+	private function get_device_css() {
+		$breakpoints = $this->get_breakpoints();
+		$mobile      = $breakpoints['mobile'];
+		$tablet      = $breakpoints['tablet'];
+
+		$media = [
+			'desktop' => '@media (min-width:' . ( $tablet + 1 ) . 'px)',
+			'tablet'  => '@media (min-width:' . ( $mobile + 1 ) . 'px) and (max-width:' . $tablet . 'px)',
+			'mobile'  => '@media (max-width:' . $mobile . 'px)',
+		];
+
+		$css = '';
+		foreach ( $media as $device => $query ) {
+			$css .= $query . '{.venezia-off-' . $device . '.venezia-is-sticky{position:static !important;}.venezia-off-' . $device . ' + .venezia-sticky-spacer{display:none !important;}}';
+		}
+
+		return $css;
 	}
 
 	/**
@@ -81,6 +148,7 @@ class Assets {
 			[],
 			$this->get_asset_version( 'assets/css/frontend.css' )
 		);
+		wp_add_inline_style( 'venezia-sticky-header-frontend', $this->get_device_css() );
 	}
 
 	/**
@@ -93,6 +161,11 @@ class Assets {
 			[],
 			$this->get_asset_version( 'assets/js/frontend.js' ),
 			true
+		);
+		wp_add_inline_script(
+			'venezia-sticky-header-frontend',
+			'window.veneziaBreakpoints = ' . wp_json_encode( $this->get_breakpoints() ) . ';',
+			'before'
 		);
 	}
 

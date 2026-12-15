@@ -56,6 +56,10 @@ When your sticky header transitions to a fixed position, Venezia dynamically man
 * Fix: The editor preview now reflects the saved toggle when reopening the editor.
 * Tweak: Frontend script is deferred and the alternate logo preload waits for load/idle.
 * Tweak: Logo targeting no longer depends on server-rendered attributes, so it works with cached Elementor markup.
+* Feature: New "Sticky Border Radius" control for rounded floating headers on scroll.
+* Tweak: Device disabling follows Elementor's custom breakpoints.
+* Tweak: Scroll colors also cover Icon List, Site Title and Search widgets.
+* Developer: New `venezia_icon_selectors` filter to extend the icon selectors.
 
 = 0.0.3 =
 * Fix: The layout spacer now reserves the header's natural height, so shrinking the header on scroll no longer shifts page content (CLS).
@@ -79,6 +83,9 @@ When your sticky header transitions to a fixed position, Venezia dynamically man
 * Initial release with 60fps GPU animations, layout spacer, transparent hero overlay, responsive toggles, and live editor preview.
 
 == Upgrade Notice ==
+
+= 0.0.4 =
+Adds Mega Menu coverage, rounded sticky headers, Elementor custom breakpoints, extra widget coverage and several layout/preview fixes.
 
 = 0.0.3 =
 Fixes layout shift on scroll, per-device sticky disabling, zero scroll offsets, logo swap races, global color overrides on scrolled widgets, and the mobile admin bar offset.

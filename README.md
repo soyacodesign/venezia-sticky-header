@@ -18,7 +18,7 @@ Customize background colors, blur effects (glassmorphism), navigation menus, poi
 - **60fps Fluid Transitions**: Uses GPU-accelerated compositing (`transform`, `opacity`) and non-blocking passive scroll listeners with `requestAnimationFrame`.
 - **Transparent Header Support**: Effortlessly convert any header into an overlay transparent header that transitions smoothly to an opaque or colored background on scroll.
 - **Full Styling Controls on Scroll**:
-  - Background color, bottom border, and box shadows.
+  - Background color, bottom border, border radius, and box shadows.
   - Backdrop blur / Glassmorphism effects.
   - Navigation menu text, hover, active, and dropdown colors.
   - Menu pointers (underlines, framed borders, and animations).
@@ -26,7 +26,7 @@ Customize background colors, blur effects (glassmorphism), navigation menus, poi
   - Icons (Elementor icons, social icons, SVGs, WooCommerce cart).
   - Logo switching (dark/light logo replacement on scroll).
 - **Elementor Native Integration**: Works with both Elementor Flexbox Containers and Legacy Sections. Fully responsive with mobile-specific triggers.
-- **Privacy & Lightweight**: Zero external trackers, zero bloat, no jQuery on the frontend. About 25 KB of frontend CSS + JS (≈7 KB gzipped), or ~29 KB (≈8 KB gzipped) including the Elementor editor assets.
+- **Privacy & Lightweight**: Zero external trackers, zero bloat, no jQuery on the frontend. About 28 KB of frontend CSS + JS (≈7.5 KB gzipped), or ~36 KB (≈10 KB gzipped) including the Elementor editor assets.
 
 ---
 

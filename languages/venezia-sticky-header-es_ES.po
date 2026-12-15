@@ -166,6 +166,10 @@ msgstr "Color Borde Inferior"
 msgid "Bottom Border Width (px)"
 msgstr "Grosor Borde Inferior (px)"
 
+#: includes/class-elementor-controls.php:327
+msgid "Sticky Border Radius"
+msgstr "Radio del Borde Sticky"
+
 #: includes/class-elementor-controls.php:304
 msgid "Box Shadow on Scroll"
 msgstr "Sombra al Scrollear"

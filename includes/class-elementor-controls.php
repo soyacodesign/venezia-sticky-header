@@ -320,6 +320,33 @@ class Elementor_Controls {
 			]
 		);
 
+		// Border radius on scroll (floating pill headers).
+		$element->add_control(
+			'venezia_header_border_radius',
+			[
+				'label'      => esc_html__( 'Sticky Border Radius', 'venezia-sticky-header' ),
+				'type'       => Controls_Manager::SLIDER,
+				'size_units' => [ 'px', '%' ],
+				'range'      => [
+					'px' => [
+						'min'  => 0,
+						'max'  => 100,
+						'step' => 1,
+					],
+					'%' => [
+						'min' => 0,
+						'max' => 50,
+					],
+				],
+				'selectors'  => [
+					$scope => 'border-radius: {{SIZE}}{{UNIT}} !important;',
+				],
+				'condition'  => [
+					'venezia_enable_sticky_effects' => 'yes',
+				],
+			]
+		);
+
 		// Box shadow.
 		$element->add_group_control(
 			Group_Control_Box_Shadow::get_type(),
@@ -752,6 +779,11 @@ class Elementor_Controls {
 			]
 		);
 
+		// Allow site-specific extensions to append icon selectors.
+		// Filter must return a string starting with ", " (e.g. ", .my-plugin-icon").
+		$icon_extra       = apply_filters( 'venezia_icon_selectors', '', $scope, 'normal' );
+		$icon_hover_extra = apply_filters( 'venezia_icon_selectors', '', $scope, 'hover' );
+
 		// Normal icon color.
 		$element->add_control(
 			'venezia_icon_color',
@@ -759,7 +791,7 @@ class Elementor_Controls {
 				'label'     => esc_html__( 'Icon Color', 'venezia-sticky-header' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
-					$scope . ' .elementor-widget-icon .elementor-icon, ' . $scope . ' .elementor-widget-icon .elementor-icon i, ' . $scope . ' .elementor-widget-icon .elementor-icon svg, ' . $scope . ' .elementor-widget-icon .elementor-icon svg path, ' . $scope . ' .elementor-widget .elementor-icon, ' . $scope . ' .elementor-widget .elementor-icon i, ' . $scope . ' .elementor-widget .elementor-icon svg, ' . $scope . ' .elementor-widget .elementor-icon svg path, ' . $scope . ' .elementor-widget-social-icons .elementor-social-icon' => 'color: {{VALUE}} !important; fill: {{VALUE}} !important; stroke: {{VALUE}} !important;',
+					$scope . ' .elementor-widget-icon .elementor-icon, ' . $scope . ' .elementor-widget-icon .elementor-icon i, ' . $scope . ' .elementor-widget-icon .elementor-icon svg, ' . $scope . ' .elementor-widget-icon .elementor-icon svg path, ' . $scope . ' .elementor-widget .elementor-icon, ' . $scope . ' .elementor-widget .elementor-icon i, ' . $scope . ' .elementor-widget .elementor-icon svg, ' . $scope . ' .elementor-widget .elementor-icon svg path, ' . $scope . ' .elementor-widget-social-icons .elementor-social-icon, ' . $scope . ' .elementor-widget-icon-list .elementor-icon-list-icon, ' . $scope . ' .elementor-widget-icon-list .elementor-icon-list-icon i, ' . $scope . ' .elementor-widget-icon-list .elementor-icon-list-icon svg, ' . $scope . ' .elementor-widget-icon-list .elementor-icon-list-icon svg path, ' . $scope . ' .elementor-widget-search .e-search i, ' . $scope . ' .elementor-widget-search .e-search svg, ' . $scope . ' .elementor-widget-search .e-search svg path' . $icon_extra => 'color: {{VALUE}} !important; fill: {{VALUE}} !important; stroke: {{VALUE}} !important;',
 					$scope . ' .elementor-widget-woocommerce-menu-cart .elementor-button-icon svg, ' . $scope . ' .elementor-widget-woocommerce-menu-cart .elementor-button-icon svg path' => 'color: {{VALUE}} !important; fill: {{VALUE}} !important;',
 					$scope . ' .elementor-widget-woocommerce-menu-cart .woocommerce-Price-amount' => 'color: {{VALUE}} !important;',
 				],
@@ -776,7 +808,7 @@ class Elementor_Controls {
 				'label'     => esc_html__( 'Icon Hover Color', 'venezia-sticky-header' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
-					$scope . ' .elementor-widget-icon:hover .elementor-icon, ' . $scope . ' .elementor-widget-icon .elementor-icon:hover, ' . $scope . ' .elementor-widget-icon .elementor-icon:hover i, ' . $scope . ' .elementor-widget-icon .elementor-icon:hover svg, ' . $scope . ' .elementor-widget-icon .elementor-icon:hover svg path, ' . $scope . ' .elementor-widget .elementor-icon:hover, ' . $scope . ' .elementor-widget .elementor-icon:hover i, ' . $scope . ' .elementor-widget .elementor-icon:hover svg, ' . $scope . ' .elementor-widget .elementor-icon:hover svg path, ' . $scope . ' .elementor-widget-social-icons .elementor-social-icon:hover' => 'color: {{VALUE}} !important; fill: {{VALUE}} !important; stroke: {{VALUE}} !important;',
+					$scope . ' .elementor-widget-icon:hover .elementor-icon, ' . $scope . ' .elementor-widget-icon .elementor-icon:hover, ' . $scope . ' .elementor-widget-icon .elementor-icon:hover i, ' . $scope . ' .elementor-widget-icon .elementor-icon:hover svg, ' . $scope . ' .elementor-widget-icon .elementor-icon:hover svg path, ' . $scope . ' .elementor-widget .elementor-icon:hover, ' . $scope . ' .elementor-widget .elementor-icon:hover i, ' . $scope . ' .elementor-widget .elementor-icon:hover svg, ' . $scope . ' .elementor-widget .elementor-icon:hover svg path, ' . $scope . ' .elementor-widget-social-icons .elementor-social-icon:hover, ' . $scope . ' .elementor-widget-icon-list .elementor-icon-list-item:hover .elementor-icon-list-icon, ' . $scope . ' .elementor-widget-icon-list .elementor-icon-list-item:hover .elementor-icon-list-icon i, ' . $scope . ' .elementor-widget-icon-list .elementor-icon-list-item:hover .elementor-icon-list-icon svg, ' . $scope . ' .elementor-widget-icon-list .elementor-icon-list-item:hover .elementor-icon-list-icon svg path, ' . $scope . ' .elementor-widget-search:hover .e-search i, ' . $scope . ' .elementor-widget-search:hover .e-search svg, ' . $scope . ' .elementor-widget-search:hover .e-search svg path' . $icon_hover_extra => 'color: {{VALUE}} !important; fill: {{VALUE}} !important; stroke: {{VALUE}} !important;',
 					$scope . ' .elementor-widget-woocommerce-menu-cart .elementor-menu-cart__toggle_button:hover .elementor-button-icon svg, ' . $scope . ' .elementor-widget-woocommerce-menu-cart .elementor-menu-cart__toggle_button:hover .elementor-button-icon svg path' => 'color: {{VALUE}} !important; fill: {{VALUE}} !important;',
 					$scope . ' .elementor-widget-woocommerce-menu-cart .elementor-menu-cart__toggle_button:hover .woocommerce-Price-amount' => 'color: {{VALUE}} !important;',
 				],
@@ -823,7 +855,7 @@ class Elementor_Controls {
 				'label'     => esc_html__( 'Headings & Text Color', 'venezia-sticky-header' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
-					$scope . ' .elementor-widget-heading .elementor-heading-title, ' . $scope . ' .elementor-widget-text-editor p, ' . $scope . ' .elementor-widget-text-editor span:not(.elementor-screen-only), ' . $scope . ' .elementor-widget-text-editor .elementor-text-editor' => 'color: {{VALUE}} !important;',
+					$scope . ' .elementor-widget-heading .elementor-heading-title, ' . $scope . ' .elementor-widget-text-editor p, ' . $scope . ' .elementor-widget-text-editor span:not(.elementor-screen-only), ' . $scope . ' .elementor-widget-text-editor .elementor-text-editor, ' . $scope . ' .elementor-widget-theme-site-title, ' . $scope . ' .elementor-widget-theme-site-title a, ' . $scope . ' .elementor-widget-icon-list .elementor-icon-list-text, ' . $scope . ' .elementor-widget-search .e-search-input, ' . $scope . ' .elementor-widget-search .e-search-label' => 'color: {{VALUE}} !important;',
 				],
 				'condition' => [
 					'venezia_enable_sticky_effects' => 'yes',

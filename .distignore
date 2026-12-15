@@ -6,6 +6,7 @@ bin/
 scratch/
 AGENTS.md
 README.md
+SECURITY.md
 *.log
 .distignore
 .gitignore

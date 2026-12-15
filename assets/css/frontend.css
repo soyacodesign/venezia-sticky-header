@@ -112,33 +112,8 @@
 	overflow-y: auto;
 }
 
-/* Per-device disabling via CSS (F2) */
-@media (min-width: 1025px) {
-	.venezia-off-desktop.venezia-is-sticky {
-		position: static !important;
-	}
-	.venezia-off-desktop + .venezia-sticky-spacer {
-		display: none !important;
-	}
-}
-
-@media (min-width: 768px) and (max-width: 1024px) {
-	.venezia-off-tablet.venezia-is-sticky {
-		position: static !important;
-	}
-	.venezia-off-tablet + .venezia-sticky-spacer {
-		display: none !important;
-	}
-}
-
-@media (max-width: 767px) {
-	.venezia-off-mobile.venezia-is-sticky {
-		position: static !important;
-	}
-	.venezia-off-mobile + .venezia-sticky-spacer {
-		display: none !important;
-	}
-}
+/* Per-device disabling rules (.venezia-off-*) are generated in PHP from
+   Elementor's breakpoint manager (includes/class-assets.php). */
 
 /* Strict respect for prefers-reduced-motion (F4) */
 @media (prefers-reduced-motion: reduce) {
